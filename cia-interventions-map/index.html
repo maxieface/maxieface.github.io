@@ -1,12 +1,439 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="h-full">
 <head>
     <meta charset="UTF-8">
-    <title>CIA Map</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Sequential History</title>
+    <!-- 1. Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 2. D3.js and TopoJSON for map rendering -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="https://unpkg.com/topojson@3"></script>
+    
+    <style>
+        /* Use the Inter font family */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Style for the map paths */
+        .country {
+            stroke: #2d3748; /* Dark gray border */
+            stroke-width: 0.5px;
+            transition: fill 0.5s ease;
+        }
+        
+        .country-highlighted {
+            fill: #991b1b; /* Dark Red */
+            stroke: #e2e8f0; /* Light border for contrast */
+        }
+        
+        .country-highlighted-overt {
+            fill: #1e40af; /* Dark Blue (Tailwind blue-800) */
+            stroke: #e2e8f0; /* Light border for contrast */
+        }
+        
+        /* Make the SVG responsive */
+        #world-map {
+            width: 100%;
+            height: auto;
+            max-height: 90vh;
+        }
+    </style>
 </head>
-<body style="background-color: #1a1a1a; color: #eee; font-family: sans-serif; padding: 2em;">
-    <h1>Interactive Map of CIA Interventions</h1>
-    <p>(Your map code will go here)</p>
-    <p><a href="/institutional-cartographer/">&larr; Back</a></p>
+<body class="h-full bg-gray-900 text-gray-200 font-sans leading-relaxed">
+
+    <div class="flex flex-col lg:flex-row min-h-full">
+
+        <!-- Info Panel (Left Side) -->
+        <div id="info-panel" class="w-full lg:w-1/3 xl:w-1/4 p-6 lg:p-8 flex flex-col justify-center space-y-6 bg-gray-800 shadow-xl lg:min-h-screen">
+            <a href="/institutional-cartographer/" class="text-gray-400 hover:text-white">&larr; Institutional Cartographer</a>
+
+            <h1 class="text-3xl font-bold text-white">Sequential History</h1>
+            
+            <p id="instructions" class="text-lg text-gray-400">
+                Press <strong>Next</strong> or the <kbd class="px-2 py-1.5 text-xs font-semibold text-gray-800 bg-gray-100 border border-gray-200 rounded-lg">Spacebar</kbd> to begin the sequence.
+                <br>
+                Press <strong>Reset</strong> or <kbd class="px-2 py-1.5 text-xs font-semibold text-gray-800 bg-gray-100 border border-gray-200 rounded-lg">R</kbd> to start again.
+            </p>
+
+            <!-- Info box for the current country -->
+            <div id="info-box" class="hidden h-64 lg:h-auto overflow-y-auto space-y-3 p-5 bg-gray-900 rounded-lg shadow-inner">
+                <h2 id="country-name" class="text-2xl font-bold text-teal-300"></h2>
+                <p id="country-year" class="text-xl font-medium text-gray-400"></p>
+                <p id="country-description" class="text-base text-gray-300"></p>
+            </div>
+
+            <div class="flex gap-3">
+                <button id="next-btn" type="button" class="flex-1 px-4 py-3 font-semibold text-white bg-teal-700 hover:bg-teal-600 rounded-lg">Next</button>
+                <button id="reset-btn" type="button" class="px-4 py-3 font-semibold text-gray-200 bg-gray-700 hover:bg-gray-600 rounded-lg">Reset</button>
+            </div>
+        </div>
+
+        <!-- Map Container (Right Side) -->
+        <div id="map-container" class="w-full lg:w-2/3 xl:w-3/4 flex-grow flex items-center justify-center p-4">
+            <svg id="world-map"></svg>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. DATA ---
+        // This is your placeholder data.
+        // When you have your data sheet, format it as an array of objects like this.
+        // The 'id' is the crucial part. It's the ISO 3166-1 numeric code for the country.
+        // I've included a few examples based on your prompt.
+const countriesData = [
+    {
+        name: "Nicaragua",
+        year: 1936,
+        description: "The U.S. installed Anastasio Somoza García at the head of the National Guard it had created and trained. In 1936 he used the Guard to overthrow President Juan Bautista Sacasa. The U.S. went on to support the Somoza family's dictatorship until the Sandinista revolution of 1979.",
+        id: "558", // Nicaragua
+        support_type: "Overt American Support"
+    },
+    {
+        name: "Syria",
+        year: 1949,
+        description: "The CIA, in one of its first covert actions, supported a military coup led by Husni al-Za'im that overthrew the democratically-elected government of President Shukri al-Quwatli, leading to decades of instability.",
+        id: "760", // Syria
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Iran",
+        year: 1953,
+        description: "Operation Ajax. Together with British MI6, the CIA orchestrated the overthrow of the democratically elected Prime Minister Mohammad Mosaddegh, ending Iran's democracy and installing the monarchical rule of the Shah.",
+        id: "364", // Iran
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Guatemala",
+        year: 1954,
+        description: "Operation PBSUCCESS. The CIA armed and trained a paramilitary force to overthrow the democratically elected President Jacobo Árbenz, whose land reforms had targeted the United Fruit Company. The coup installed a military dictatorship.",
+        id: "320", // Guatemala
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Paraguay",
+        year: 1954,
+        description: "The U.S. provided decades of overt military and economic support to the 35-year military dictatorship of General Alfredo Stroessner, valuing his staunch anti-communist stance despite his regime's severe human rights abuses.",
+        id: "600", // Paraguay
+        support_type: "Overt American Support"
+    },
+    {
+        name: "Syria",
+        year: 1957,
+        description: "Operation Wappen. A failed CIA plot to overthrow the Syrian government by paying off Syrian military officers. The plot was exposed when the officers reported the plan to Syrian intelligence, pushing Syria closer to the Soviet Union.",
+        id: "760", // Syria
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Indonesia",
+        year: 1958,
+        description: "The CIA provided covert military aid, including arms and air support, to rebels on Sumatra and Sulawesi who were attempting to overthrow President Sukarno's government. The operation failed after an American CIA pilot was captured.",
+        id: "360", // Indonesia
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Congo-Leopoldville",
+        year: 1961,
+        description: "The CIA orchestrated the removal of Patrice Lumumba, Congo's first democratically elected prime minister. Declassified files confirm a CIA plot to assassinate Lumumba, and the agency actively supported the Congolese forces who captured and executed him.",
+        id: "180", // Democratic Republic of the Congo
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Dominican Republic",
+        year: 1961,
+        description: "The CIA provided covert support, including smuggling in the weapons, to the anti-Trujillo dissidents who assassinated the long-time dictator Rafael Trujillo. This was done to prevent a potential communist-friendly regime.",
+        id: "214", // Dominican Republic
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Iraq",
+        year: 1963,
+        description: "The CIA aided and abetted the Ba'ath Party's bloody coup, which overthrew President Abd al-Karim Qasim. The CIA reportedly provided lists of communists and other leftists who were then systematically rounded up and executed by the new regime.",
+        id: "368", // Iraq
+        support_type: "CIA Supported"
+    },
+    {
+        name: "South Vietnam",
+        year: 1963,
+        description: "The CIA tacitly backed and provided funds for a military coup against President Ngô Đình Diệm. The coup, which resulted in the assassination of Diệm, was greenlit by the Kennedy administration, which had grown frustrated with Diệm's autocratic rule.",
+        id: "704", // Viet Nam (Territorial code)
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Brazil",
+        year: 1964,
+        description: "The U.S. government, with CIA support, backed the military coup that overthrew the democratically elected President João Goulart, whose land reform policies and neutral stance in the Cold War were opposed by Washington. A 21-year military dictatorship followed.",
+        id: "076", // Brazil
+        support_type: "CIA Supported"
+    },
+    {
+        name: "British Guiana",
+        year: 1964,
+        description: "The CIA waged a covert campaign to oust the democratically elected Prime Minister Cheddi Jagan. The agency funded strikes and spread disinformation to destabilize his government and ensure his defeat in the 1964 election.",
+        id: "328", // Guyana
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Indonesia",
+        year: 1965,
+        description: "The CIA covertly supported General Suharto's rise to power and the subsequent anti-communist mass killings. The U.S. provided lists of thousands of suspected communists to the Indonesian army, which then hunted down and executed them, leading to 500,000 to 1 million deaths.",
+        id: "360", // Indonesia
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Zaire",
+        year: 1965,
+        description: "After the CIA helped him seize power, the U.S. provided decades of overt military and economic aid to dictator Mobutu Sese Seko. As a key anti-communist ally, Mobutu received billions in support despite his regime's extreme corruption and brutality.",
+        id: "180", // Democratic Republic of the Congo
+        support_type: "Overt American Support"
+    },
+    {
+        name: "Bolivia",
+        year: 1971,
+        description: "The CIA supported the 1971 military coup led by Colonel Hugo Banzer that overthrew the left-leaning government of General Juan José Torres. The Nixon administration provided support for Banzer's subsequent 7-year dictatorship.",
+        id: "068", // Bolivia
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Philippines",
+        year: 1972,
+        description: "The U.S. provided massive, overt military and economic aid to the dictatorship of Ferdinand Marcos, who declared martial law in 1972. Marcos was a key anti-communist ally who hosted major U.S. military bases (Clark Air Base and Subic Bay).",
+        id: "608", // Philippines
+        support_type: "Overt American Support"
+    },
+    {
+        name: "South Korea",
+        year: 1972,
+        description: "The U.S. overtly supported the anti-communist military dictatorship of Park Chung-hee, who declared martial law in 1972 (Yushin Constitution), and his successor Chun Doo-hwan, providing extensive military and economic aid.",
+        id: "410", // Republic of Korea
+        support_type: "Overt American Support"
+    },
+    {
+        name: "Chile",
+        year: 1973,
+        description: "After failing to prevent his democratic election in 1970, the CIA engaged in a three-year campaign to destabilize Chile's economy. The U.S. actively supported the 1973 military coup by General Augusto Pinochet, which overthrew President Salvador Allende and began a 17-year dictatorship.",
+        id: "152", // Chile
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Uruguay",
+        year: 1973,
+        description: "The U.S. government, including the CIA, supported a 'full-scale counterinsurgency sweep' and trained the security forces that replaced democratic institutions. This support was crucial in the 1973 coup where the military dissolved Congress, ushering in a dictatorship.",
+        id: "858", // Uruguay
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Argentina",
+        year: 1976,
+        description: "The U.S. government, including the CIA, provided strong support for the military junta that seized power in 1976. The U.S. tacitly backed the junta's 'Dirty War' and its participation in Operation Condor, a campaign of assassination against political opponents.",
+        id: "032", // Argentina
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Afghanistan",
+        year: 1979,
+        description: "Operation Cyclone. The CIA began arming and funding militant Islamic mujahideen *before* the Soviet invasion, with the goal of luring the USSR into a 'trap'. This multi-billion dollar program helped fuel the war and led to the collapse of the government in 1992.",
+        id: "004", // Afghanistan
+        support_type: "CIA Supported"
+    },
+    {
+        name: "El Salvador",
+        year: 1980,
+        description: "The U.S. provided billions of dollars in overt military and economic aid to the military-led junta during its brutal civil war. This support included training counter-insurgency units responsible for massacres and widespread human rights abuses.",
+        id: "222", // El Salvador
+        support_type: "Overt American Support"
+    },
+    {
+        name: "Liberia",
+        year: 1980,
+        description: "The U.S. was deeply involved in the overthrow of President William Tolbert. CIA-supported opposition groups and U.S.-trained soldiers, including future dictator Samuel Doe, led the bloody coup, ending 130 years of Americo-Liberian rule.",
+        id: "430", // Liberia
+        support_type: "CIA Supported"
+    },
+    {
+        name: "South Africa",
+        year: 1981,
+        description: "Under the 'Constructive Engagement' policy, the U.S. provided overt diplomatic and economic support to the racist apartheid regime, viewing it as a bulwark against communism and vetoing UN sanctions, despite domestic and international protest.",
+        id: "710", // South Africa
+        support_type: "Overt American Support"
+    },
+    {
+        name: "Nicaragua",
+        year: 1981,
+        description: "The CIA created, trained, and funded the right-wing 'Contra' rebels to wage a terrorist war against the leftist Sandinista government, which had overthrown the Somoza dictatorship in 1979 and won an election in 1984. The CIA mined Nicaragua's harbors and continued funding the Contras in defiance of U.S. law (Iran-Contra Affair).",
+        id: "558", // Nicaragua
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Chad",
+        year: 1982,
+        description: "The U.S. provided millions of dollars in overt military aid and covert CIA support to bring Hissène Habré to power. The U.S. continued to support his brutal dictatorship as a key bulwark against neighboring Libya, despite his regime's systematic torture and mass killings.",
+        id: "148", // Chad
+        support_type: "Overt American Support"
+    },
+    {
+        name: "Iraq",
+        year: 1996,
+        description: "Operation DBACHILLES. A failed CIA-backed coup plot to overthrow Saddam Hussein using a group called the Iraqi National Accord (INA). The operation was compromised by double agents, leading to the arrest and execution of dozens of U.S.-backed operatives.",
+        id: "368", // Iraq
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Zaire",
+        year: 1997,
+        description: "After supporting the 32-year dictatorship of CIA asset Joseph Mobutu, the U.S. shifted policy and pressed for his departure during a 1996-1997 rebellion. It provided tacit support for the military overthrow by Laurent Kabila, abandoning its long-time client.",
+        id: "180", // Democratic Republic of the Congo
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Yugoslavia",
+        year: 2000,
+        description: "The U.S. (including the CIA) provided extensive funding and training to the Otpor! student movement, which organized a nonviolent civil resistance campaign that led to the overthrow of President Slobodan Milošević after he refused to concede a democratic election.",
+        id: "688", // Serbia
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Venezuela",
+        year: 2002,
+        description: "The CIA was aware of an impending military coup against democratically elected President Hugo Chávez and did nothing to alert his government. The U.S., which had funded opposition groups, recognized the coup government before Chávez was returned to power 47 hours later.",
+        id: "862", // Venezuela
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Palestine",
+        year: 2006,
+        description: "After the militant group Hamas won a free and fair democratic election, the U.S. refused to accept the results. It imposed sanctions and covertly supported the rival Fatah party in its subsequent violent conflict with Hamas, undermining the democratic outcome.",
+        id: "275", // Palestine
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Honduras",
+        year: 2009,
+        description: "Following the military coup that ousted democratically elected President Manuel Zelaya, the U.S. government refused to legally designate it a 'military coup.' This allowed the U.S. to continue sending aid, providing tacit support for the success of the anti-democratic regime.",
+        id: "340", // Honduras
+        support_type: "CIA Supported"
+    },
+    {
+        name: "Syria",
+        year: 2012,
+        description: "Operation Timber Sycamore. The CIA ran a multi-billion dollar covert operation to arm and train Syrian rebels fighting to overthrow the government of Bashar al-Assad. The program fueled the civil war and some advanced weapons fell into the hands of extremists.",
+        id: "760", // Syria
+        support_type: "CIA Supported"
+    }
+];
+
+        // --- 2. STATE & SELECTORS ---
+        let currentIndex = 0;
+        const infoBox = document.getElementById('info-box');
+        const instructions = document.getElementById('instructions');
+        const countryNameEl = document.getElementById('country-name');
+        const countryYearEl = document.getElementById('country-year');
+        const countryDescriptionEl = document.getElementById('country-description');
+
+        // --- 3. D3 MAP SETUP ---
+        const svg = d3.select("svg#world-map");
+        const width = 960;
+        const height = 600;
+        svg.attr("viewBox", `0 0 ${width} ${height}`);
+
+        const projection = d3.geoMercator()
+            .scale(150) // Adjust scale as needed
+            .translate([width / 2, height / 1.5]); // Center the map
+
+        const path = d3.geoPath().projection(projection);
+        const g = svg.append("g");
+
+        // Load the world map data
+        d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
+            .then(world => {
+                const countries = topojson.feature(world, world.objects.countries);
+
+                // Draw all countries
+                g.selectAll("path.country")
+                    .data(countries.features)
+                    .enter().append("path")
+                    .attr("class", "country")
+                    .attr("d", path)
+                    .attr("fill", "#4a5568") // Default country color (Tailwind gray-700)
+                    .attr("id", d => `country-${d.id}`); // Assign ID based on numeric code
+            })
+            .catch(error => {
+                console.error("Error loading map data:", error);
+                instructions.textContent = "Error loading map data. Please check the console.";
+            });
+
+        // --- 4. EVENT HANDLING ---
+        document.getElementById('next-btn').addEventListener('click', (e) => {
+            e.currentTarget.blur(); // so the Spacebar does not press the button as well
+            handleSequence();
+        });
+        document.getElementById('reset-btn').addEventListener('click', (e) => {
+            e.currentTarget.blur();
+            handleReset();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey || e.metaKey || e.altKey) return; // leave Ctrl+R to the browser
+            if (e.code === 'Space') {
+                e.preventDefault(); // Stop spacebar from scrolling
+                handleSequence();
+            } else if (e.code === 'KeyR') {
+                e.preventDefault();
+                handleReset();
+            }
+        });
+
+        function handleSequence() {
+            if (currentIndex >= countriesData.length) {
+                instructions.textContent = "End of sequence. Press Reset or 'R' to start again.";
+                instructions.classList.remove('hidden');
+                infoBox.classList.add('hidden');
+                return;
+            }
+
+            // Get the current country data
+            const country = countriesData[currentIndex];
+
+            // Update the info box
+            instructions.classList.add('hidden');
+            infoBox.classList.remove('hidden');
+            countryNameEl.textContent = country.name;
+            countryYearEl.textContent = `Year: ${country.year}`;
+            countryDescriptionEl.textContent = country.description;
+
+            // Highlight the country on the map
+            const countryElement = d3.select(`#country-${country.id}`);
+            
+            // One color at a time: a country can come up again with the other kind of support.
+            const overt = country.support_type === "Overt American Support";
+            countryElement.classed('country-highlighted-overt', overt);
+            countryElement.classed('country-highlighted', !overt); // CIA Supported (dark red)
+
+            // Increment index for next spacebar press
+            currentIndex++;
+        }
+
+        function handleReset() {
+            currentIndex = 0;
+
+            // Reset all countries
+            d3.selectAll(".country")
+                .classed('country-highlighted', false)
+                .classed('country-highlighted-overt', false) // Also remove the new overt support class
+                .transition()
+                .duration(500)
+                .attr("fill", "#4a5568"); // Reset to default color
+
+            // Reset UI
+            infoBox.classList.add('hidden');
+            instructions.classList.remove('hidden');
+            instructions.textContent = "Press Next or the Spacebar to begin the sequence. Press Reset or 'R' to start again.";
+        }
+
+    </script>
 </body>
 </html>
+
+
