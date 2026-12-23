@@ -11,7 +11,6 @@ permalink: /cultural-decoder/
 
 <div style="background-color: black; color: white; padding: 40px; min-height: 100vh;">
   
-  <h1>Cultural Decoder</h1>
   <p>Directors and Screenwriters smuggle subtexts into films and TV shows. On occasion I write about them.</p>
 
   <!-- This is your first blog post entry -->
