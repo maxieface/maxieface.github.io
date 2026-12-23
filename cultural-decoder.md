@@ -23,5 +23,14 @@ permalink: /cultural-decoder/
     <p>At the height of Reaganism, A-Team creator Stephen Cannell used Boy George’s guest appearance for a covert narrative against homophobia.</p>
   </div>
 
+  <div style="margin-bottom: 30px;">
+    <a href="https://subtextinyournachos.wordpress.com/2019/01/21/mary-poppins-time-is-the-ultimate-resource/" target="_blank">
+      <img src="/assets/mary-poppins-returns.jpg" alt="The Banks family in Mary Poppins Returns" style="width: 200px; border: 2px solid #333;">
+    </a>
+    <h2><a href="https://subtextinyournachos.wordpress.com/2019/01/21/mary-poppins-time-is-the-ultimate-resource/" style="color: lightblue;">Time, Not Money, Is the Ultimate Capital: The Subtext of Mary Poppins Returns</a></h2>
+    <p>Beneath a story about a family's overdue loan, Disney's sequel smuggles in a Marxist-inflected lesson about time and labor.</p>
+  </div>
+
+
 </div>
 <!-- Forcing a fresh update -->
