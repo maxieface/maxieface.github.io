@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Sequential History</title>
+    <title>U.S. Interventions in Support of Authoritarian Regimes</title>
     <!-- 1. Tailwind CSS for styling -->
     <script src="https://cdn.tailwindcss.com"></script>
     
@@ -34,6 +34,11 @@
             stroke: #e2e8f0; /* Light border for contrast */
         }
         
+        .country-highlighted-direct {
+            fill: #d97706; /* Amber */
+            stroke: #e2e8f0; /* Light border for contrast */
+        }
+
         /* Make the SVG responsive */
         #world-map {
             width: 100%;
@@ -50,7 +55,7 @@
         <div id="info-panel" class="w-full lg:w-1/3 xl:w-1/4 p-6 lg:p-8 flex flex-col justify-center space-y-6 bg-gray-800 shadow-xl lg:min-h-screen">
             <a href="/institutional-cartographer/" class="text-gray-400 hover:text-white">&larr; Institutional Cartographer</a>
 
-            <h1 class="text-3xl font-bold text-white">Sequential History</h1>
+            <h1 class="text-3xl font-bold text-white">U.S. Interventions in Support of Authoritarian Regimes</h1>
             
             <p id="instructions" class="text-lg text-gray-400">
                 Press <strong>Next</strong> or the <kbd class="px-2 py-1.5 text-xs font-semibold text-gray-800 bg-gray-100 border border-gray-200 rounded-lg">Spacebar</kbd> to begin the sequence.
@@ -63,6 +68,7 @@
                 <h2 id="country-name" class="text-2xl font-bold text-teal-300"></h2>
                 <p id="country-year" class="text-xl font-medium text-gray-400"></p>
                 <p id="country-description" class="text-base text-gray-300"></p>
+                <p id="country-sources" class="hidden text-sm text-gray-400"></p>
             </div>
 
             <div class="flex gap-3">
@@ -70,10 +76,11 @@
                 <button id="reset-btn" type="button" class="px-4 py-3 font-semibold text-gray-200 bg-gray-700 hover:bg-gray-600 rounded-lg">Reset</button>
             </div>
 
-            <!-- Color key: the same colors as .country-highlighted and .country-highlighted-overt -->
+            <!-- Color key: the same colors as the .country-highlighted classes -->
             <ul class="space-y-2 text-sm text-gray-300">
                 <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-sm" style="background-color: #991b1b; border: 1px solid #e2e8f0;"></span>CIA support</li>
                 <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-sm" style="background-color: #1e40af; border: 1px solid #e2e8f0;"></span>Overt American support</li>
+                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-sm" style="background-color: #d97706; border: 1px solid #e2e8f0;"></span>Direct U.S. rule</li>
             </ul>
         </div>
 
@@ -91,11 +98,150 @@
         // I've included a few examples based on your prompt.
 const countriesData = [
     {
+        name: "Hawaii",
+        year: 1898,
+        description: "Annexed five years after politicians with sugar interests, helped by the landing of U.S. Marines, overthrew Queen Liliʻuokalani. Its governors were appointed, and the army ruled under martial law for much of World War II. It became a state in 1959.",
+        id: null,
+        support_type: "Direct U.S. Rule",
+        markers: [[-157.8,21.3]], // [longitude, latitude]
+        sources: [
+            { label: "National Archives", url: "https://www.archives.gov/education/lessons/hawaii-petition" },
+            { label: "Territory of Hawaii", url: "https://en.wikipedia.org/wiki/Territory_of_Hawaii" }
+        ]
+    },
+    {
+        name: "Philippines",
+        year: 1898,
+        description: "The U.S. took the Philippines from Spain and fought Filipinos who wanted independence. As many as 200,000 civilians died from violence, famine and disease. U.S. forces burned villages, used torture and forced civilians into camps. Independence came in 1946.",
+        id: "608",
+        support_type: "Direct U.S. Rule",
+        sources: [
+            { label: "State Department", url: "https://history.state.gov/milestones/1899-1913/war" }
+        ]
+    },
+    {
+        name: "Puerto Rico",
+        year: 1898,
+        description: "Taken from Spain. Washington appointed the governor until 1948. That year a law signed by the U.S.-appointed governor made it a crime to display the Puerto Rican flag or advocate independence. Puerto Rico is still a U.S. territory.",
+        id: "630",
+        support_type: "Direct U.S. Rule",
+        markers: [[-66.4,18.2]], // [longitude, latitude]
+        sources: [
+            { label: "Governors", url: "https://en.wikipedia.org/wiki/Governor_of_Puerto_Rico" },
+            { label: "Gag Law", url: "https://en.wikipedia.org/wiki/Gag_Law_(Puerto_Rico)" }
+        ]
+    },
+    {
+        name: "Guam",
+        year: 1898,
+        description: "Taken from Spain and run by the U.S. Navy until 1950, apart from the Japanese occupation in World War II. Its governors were appointed by Washington until a 1968 law allowed elections. Guam is still a U.S. territory.",
+        id: null,
+        support_type: "Direct U.S. Rule",
+        markers: [[144.8,13.45]], // [longitude, latitude]
+        sources: [
+            { label: "Guam", url: "https://en.wikipedia.org/wiki/Guam" },
+            { label: "1950 law", url: "https://en.wikipedia.org/wiki/Guam_Organic_Act_of_1950" }
+        ]
+    },
+    {
+        name: "American Samoa",
+        year: 1900,
+        description: "Governed by the U.S. Navy until 1951. Washington appointed its governors until 1978. It is still a U.S. territory.",
+        id: null,
+        support_type: "Direct U.S. Rule",
+        markers: [[-170.7,-14.3]], // [longitude, latitude]
+        sources: [
+            { label: "Governors", url: "https://en.wikipedia.org/wiki/List_of_governors_of_American_Samoa" }
+        ]
+    },
+    {
+        name: "Venezuela",
+        year: 1908,
+        description: "While President Cipriano Castro was abroad, Vice President Juan Vicente Gómez seized power. His government told Washington that a U.S. warship at La Guaira would be convenient. The U.S. sent warships and a special envoy to restore relations. Gómez ruled as a dictator until his death in 1935.",
+        id: "862",
+        support_type: "Overt American Support",
+        sources: [
+            { label: "State Department, document 582", url: "https://history.state.gov/historicaldocuments/frus1909/d582" },
+            { label: "1908 coup", url: "https://en.wikipedia.org/wiki/1908_Venezuelan_coup_d%27%C3%A9tat" }
+        ]
+    },
+    {
+        name: "Haiti",
+        year: 1915,
+        description: "U.S. Marines occupied Haiti from 1915 to 1934. Washington forced the election of a pro-American president, Philippe Sudré Dartiguenave. When the legislature rejected a U.S.-backed constitution allowing foreign land ownership, the U.S. had him dissolve it. It did not meet again until 1929.",
+        id: "332",
+        support_type: "Overt American Support",
+        sources: [
+            { label: "State Department", url: "https://history.state.gov/milestones/1914-1920/haiti" }
+        ]
+    },
+    {
+        name: "U.S. Virgin Islands",
+        year: 1917,
+        description: "Bought from Denmark for $25 million. Navy governors ruled until 1931, and islanders could not elect their governor until 1970. They are still a U.S. territory.",
+        id: null,
+        support_type: "Direct U.S. Rule",
+        markers: [[-64.8,18]], // [longitude, latitude]
+        sources: [
+            { label: "Islands", url: "https://en.wikipedia.org/wiki/United_States_Virgin_Islands" },
+            { label: "Governors", url: "https://en.wikipedia.org/wiki/List_of_governors_of_the_United_States_Virgin_Islands" }
+        ]
+    },
+    {
+        name: "Dominican Republic",
+        year: 1930,
+        description: "Rafael Trujillo, trained by U.S. Marines during the American occupation, won the presidency in an election marked by intimidation. The U.S. minister reported more votes for him than there were voters. Washington had hoped he would not run, but recognized him and promised \"the most friendly relations\". He ruled until 1961.",
+        id: "214",
+        support_type: "Overt American Support",
+        sources: [
+            { label: "State Department, document 819", url: "https://history.state.gov/historicaldocuments/frus1930v02/d819" },
+            { label: "State Department, document 825", url: "https://history.state.gov/historicaldocuments/frus1930v02/d825" },
+            { label: "State Department, document 828", url: "https://history.state.gov/historicaldocuments/frus1930v02/d828" },
+            { label: "History.com", url: "https://www.history.com/articles/rafael-trujillo" }
+        ]
+    },
+    {
+        name: "Cuba",
+        year: 1934,
+        description: "The U.S. withheld recognition from the reformist government of Ramón Grau San Martín. Ambassador Sumner Welles told army chief Fulgencio Batista that he was \"the only individual in Cuba today who represented authority\". In January 1934 Batista forced Grau out, and the U.S. recognized the new government within days. Batista dominated Cuban politics for years afterward.",
+        id: "192",
+        support_type: "Overt American Support",
+        sources: [
+            { label: "State Department, document 428", url: "https://history.state.gov/historicaldocuments/frus1933v05/d428" },
+            { label: "State Department, document 103", url: "https://history.state.gov/historicaldocuments/frus1934v05/d103" },
+            { label: "Origins, Ohio State University", url: "https://origins.osu.edu/read/cuba-united-states-relationship" }
+        ]
+    },
+    {
         name: "Nicaragua",
         year: 1936,
         description: "The U.S. installed Anastasio Somoza García at the head of the National Guard it had created and trained. In 1936 he used the Guard to overthrow President Juan Bautista Sacasa. The U.S. went on to support the Somoza family's dictatorship until the Sandinista revolution of 1979.",
         id: "558", // Nicaragua
         support_type: "Overt American Support"
+    },
+    {
+        name: "Okinawa",
+        year: 1945,
+        description: "Kept under U.S. rule after World War II. The American administration could overrule any decision of the local government. Okinawa was returned to Japan in 1972 and still hosts large U.S. bases.",
+        id: null,
+        support_type: "Direct U.S. Rule",
+        markers: [[127.9,26.5]], // [longitude, latitude]
+        sources: [
+            { label: "U.S. administration", url: "https://en.wikipedia.org/wiki/United_States_Civil_Administration_of_the_Ryukyu_Islands" },
+            { label: "Okinawa", url: "https://en.wikipedia.org/wiki/Okinawa_Prefecture" }
+        ]
+    },
+    {
+        name: "Micronesia and the Marshall Islands",
+        year: 1947,
+        description: "Administered by the U.S. for the United Nations. The U.S. had moved the people of Bikini Atoll away in 1946 to test atomic bombs, which left it dangerous to live on. U.S. administration ended between 1986 and 1994.",
+        id: null,
+        support_type: "Direct U.S. Rule",
+        markers: [[158.2,6.9],[171.2,7.1]], // [longitude, latitude]
+        sources: [
+            { label: "Trust territory", url: "https://en.wikipedia.org/wiki/Trust_Territory_of_the_Pacific_Islands" },
+            { label: "Bikini Atoll", url: "https://en.wikipedia.org/wiki/Nuclear_testing_at_Bikini_Atoll" }
+        ]
     },
     {
         name: "Syria",
@@ -126,45 +272,36 @@ const countriesData = [
         support_type: "Overt American Support"
     },
     {
-        name: "Syria",
-        year: 1957,
-        description: "Operation Wappen. A failed CIA plot to overthrow the Syrian government by paying off Syrian military officers. The plot was exposed when the officers reported the plan to Syrian intelligence, pushing Syria closer to the Soviet Union.",
-        id: "760", // Syria
-        support_type: "CIA Supported"
-    },
-    {
-        name: "Indonesia",
-        year: 1958,
-        description: "The CIA provided covert military aid, including arms and air support, to rebels on Sumatra and Sulawesi who were attempting to overthrow President Sukarno's government. The operation failed after an American CIA pilot was captured.",
-        id: "360", // Indonesia
-        support_type: "CIA Supported"
+        name: "South Vietnam",
+        year: 1955,
+        description: "With U.S. backing, Ngô Đình Diệm made himself president through a referendum he claimed to have won with 98 percent. No campaigning against him was allowed, and the U.S. embassy called it \"in one sense a travesty on democratic procedures\". He ruled as an autocrat until 1963, when he was killed in a coup the U.S. had encouraged.",
+        id: "704",
+        support_type: "Overt American Support",
+        sources: [
+            { label: "State Department, document 278", url: "https://history.state.gov/historicaldocuments/frus1955-57v01/d278" },
+            { label: "National Archives", url: "https://visit.archives.gov/whats-on/explore-exhibits/episode-2-eisenhower-backs-diem" },
+            { label: "1963 cable", url: "https://history.state.gov/historicaldocuments/frus1961-63v03/d281" },
+            { label: "1963 coup", url: "https://en.wikipedia.org/wiki/1963_South_Vietnamese_coup_d%27%C3%A9tat" }
+        ]
     },
     {
         name: "Congo-Leopoldville",
-        year: 1961,
-        description: "The CIA orchestrated the removal of Patrice Lumumba, Congo's first democratically elected prime minister. Declassified files confirm a CIA plot to assassinate Lumumba, and the agency actively supported the Congolese forces who captured and executed him.",
-        id: "180", // Democratic Republic of the Congo
-        support_type: "CIA Supported"
-    },
-    {
-        name: "Dominican Republic",
-        year: 1961,
-        description: "The CIA provided covert support, including smuggling in the weapons, to the anti-Trujillo dissidents who assassinated the long-time dictator Rafael Trujillo. This was done to prevent a potential communist-friendly regime.",
-        id: "214", // Dominican Republic
-        support_type: "CIA Supported"
+        year: 1960,
+        description: "The CIA worked to replace Patrice Lumumba, the elected prime minister, and plotted to assassinate him. It paid army chief Joseph Mobutu, who seized power in September 1960. The CIA station chief urged Mobutu toward the \"arrest or other more permanent disposal of Lumumba\". Lumumba was killed by his Congolese enemies in January 1961.",
+        id: "180",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "State Department, document 1", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d1" },
+            { label: "State Department, document 19", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d19" },
+            { label: "State Department, document 25", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d25" },
+            { label: "State Department history", url: "https://history.state.gov/milestones/1961-1968/congo-decolonization" }
+        ]
     },
     {
         name: "Iraq",
         year: 1963,
         description: "The CIA aided and abetted the Ba'ath Party's bloody coup, which overthrew President Abd al-Karim Qasim. The CIA reportedly provided lists of communists and other leftists who were then systematically rounded up and executed by the new regime.",
         id: "368", // Iraq
-        support_type: "CIA Supported"
-    },
-    {
-        name: "South Vietnam",
-        year: 1963,
-        description: "The CIA tacitly backed and provided funds for a military coup against President Ngô Đình Diệm. The coup, which resulted in the assassination of Diệm, was greenlit by the Kennedy administration, which had grown frustrated with Diệm's autocratic rule.",
-        id: "704", // Viet Nam (Territorial code)
         support_type: "CIA Supported"
     },
     {
@@ -177,16 +314,13 @@ const countriesData = [
     {
         name: "British Guiana",
         year: 1964,
-        description: "The CIA waged a covert campaign to oust the democratically elected Prime Minister Cheddi Jagan. The agency funded strikes and spread disinformation to destabilize his government and ensure his defeat in the 1964 election.",
-        id: "328", // Guyana
-        support_type: "CIA Supported"
-    },
-    {
-        name: "Indonesia",
-        year: 1965,
-        description: "The CIA covertly supported General Suharto's rise to power and the subsequent anti-communist mass killings. The U.S. provided lists of thousands of suspected communists to the Indonesian army, which then hunted down and executed them, leading to 500,000 to 1 million deaths.",
-        id: "360", // Indonesia
-        support_type: "CIA Supported"
+        description: "The CIA secretly financed Forbes Burnham's campaign to defeat the elected leader, Cheddi Jagan. It went on funding Burnham after he won. In 1968 Washington learned that he planned to use fraudulent absentee ballots. It advised against it but did not try to stop him. Burnham ruled Guyana until his death in 1985.",
+        id: "328",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "State Department, document 370", url: "https://history.state.gov/historicaldocuments/frus1964-68v32/d370" },
+            { label: "National Security Archive", url: "https://nsarchive.gwu.edu/node/3371" }
+        ]
     },
     {
         name: "Zaire",
@@ -194,6 +328,18 @@ const countriesData = [
         description: "After the CIA helped him seize power, the U.S. provided decades of overt military and economic aid to dictator Mobutu Sese Seko. As a key anti-communist ally, Mobutu received billions in support despite his regime's extreme corruption and brutality.",
         id: "180", // Democratic Republic of the Congo
         support_type: "Overt American Support"
+    },
+    {
+        name: "Indonesia",
+        year: 1965,
+        description: "After an alleged coup in October 1965, the Indonesian army and its allies killed 500,000 to 1 million people. Historian Geoffrey Robinson concludes that Western powers \"facilitated widespread violence including mass killings, and helped to consolidate the political power of the army\". A U.S. embassy officer passed on names of Communist leaders, and the ambassador approved secret money for an army-backed group leading the repression. General Suharto took power and ruled until 1998.",
+        id: "360",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "Geoffrey Robinson, The Killing Season (2018), p. 177", url: "https://press.princeton.edu/titles/11135.html" },
+            { label: "State Department, document 179", url: "https://history.state.gov/historicaldocuments/frus1964-68v26/d179" },
+            { label: "State Department, document 185", url: "https://history.state.gov/historicaldocuments/frus1964-68v26/d185" }
+        ]
     },
     {
         name: "Bolivia",
@@ -238,13 +384,6 @@ const countriesData = [
         support_type: "CIA Supported"
     },
     {
-        name: "Afghanistan",
-        year: 1979,
-        description: "Operation Cyclone. The CIA began arming and funding militant Islamic mujahideen *before* the Soviet invasion, with the goal of luring the USSR into a 'trap'. This multi-billion dollar program helped fuel the war and led to the collapse of the government in 1992.",
-        id: "004", // Afghanistan
-        support_type: "CIA Supported"
-    },
-    {
         name: "El Salvador",
         year: 1980,
         description: "The U.S. provided billions of dollars in overt military and economic aid to the military-led junta during its brutal civil war. This support included training counter-insurgency units responsible for massacres and widespread human rights abuses.",
@@ -254,9 +393,12 @@ const countriesData = [
     {
         name: "Liberia",
         year: 1980,
-        description: "The U.S. was deeply involved in the overthrow of President William Tolbert. CIA-supported opposition groups and U.S.-trained soldiers, including future dictator Samuel Doe, led the bloody coup, ending 130 years of Americo-Liberian rule.",
-        id: "430", // Liberia
-        support_type: "CIA Supported"
+        description: "Sergeant Samuel Doe seized power in a bloody coup. The U.S. gave his government $500 million between 1980 and 1985. Doe claimed victory in a fraudulent election in 1985, yet Secretary of State George Shultz called it \"quite open\". Doe ruled until he was killed in 1990.",
+        id: "430",
+        support_type: "Overt American Support",
+        sources: [
+            { label: "Human Rights Watch", url: "https://www.hrw.org/reports/1989/WR89/Liberia.htm" }
+        ]
     },
     {
         name: "South Africa",
@@ -266,11 +408,16 @@ const countriesData = [
         support_type: "Overt American Support"
     },
     {
-        name: "Nicaragua",
+        name: "Nicaragua (attempt)",
         year: 1981,
-        description: "The CIA created, trained, and funded the right-wing 'Contra' rebels to wage a terrorist war against the leftist Sandinista government, which had overthrown the Somoza dictatorship in 1979 and won an election in 1984. The CIA mined Nicaragua's harbors and continued funding the Contras in defiance of U.S. law (Iran-Contra Affair).",
-        id: "558", // Nicaragua
-        support_type: "CIA Supported"
+        description: "The CIA armed, trained and funded the Contras in a failed attempt to overthrow the Sandinista government. Many came from the National Guard of the fallen Somoza dictatorship. They murdered civilians, and a CIA manual advised them on how to \"neutralize\" judges and officials. The CIA also had Nicaragua's harbors mined. Funding continued secretly after Congress banned it.",
+        id: "558",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "World Court judgment, 1986", url: "https://www.icj-cij.org/node/103143" },
+            { label: "Human Rights Watch", url: "https://www.hrw.org/reports/1989/WR89/Nicaragu.htm" },
+            { label: "Contras", url: "https://en.wikipedia.org/wiki/Contras" }
+        ]
     },
     {
         name: "Chad",
@@ -278,55 +425,6 @@ const countriesData = [
         description: "The U.S. provided millions of dollars in overt military aid and covert CIA support to bring Hissène Habré to power. The U.S. continued to support his brutal dictatorship as a key bulwark against neighboring Libya, despite his regime's systematic torture and mass killings.",
         id: "148", // Chad
         support_type: "Overt American Support"
-    },
-    {
-        name: "Iraq",
-        year: 1996,
-        description: "Operation DBACHILLES. A failed CIA-backed coup plot to overthrow Saddam Hussein using a group called the Iraqi National Accord (INA). The operation was compromised by double agents, leading to the arrest and execution of dozens of U.S.-backed operatives.",
-        id: "368", // Iraq
-        support_type: "CIA Supported"
-    },
-    {
-        name: "Zaire",
-        year: 1997,
-        description: "After supporting the 32-year dictatorship of CIA asset Joseph Mobutu, the U.S. shifted policy and pressed for his departure during a 1996-1997 rebellion. It provided tacit support for the military overthrow by Laurent Kabila, abandoning its long-time client.",
-        id: "180", // Democratic Republic of the Congo
-        support_type: "CIA Supported"
-    },
-    {
-        name: "Yugoslavia",
-        year: 2000,
-        description: "The U.S. (including the CIA) provided extensive funding and training to the Otpor! student movement, which organized a nonviolent civil resistance campaign that led to the overthrow of President Slobodan Milošević after he refused to concede a democratic election.",
-        id: "688", // Serbia
-        support_type: "CIA Supported"
-    },
-    {
-        name: "Venezuela",
-        year: 2002,
-        description: "The CIA was aware of an impending military coup against democratically elected President Hugo Chávez and did nothing to alert his government. The U.S., which had funded opposition groups, recognized the coup government before Chávez was returned to power 47 hours later.",
-        id: "862", // Venezuela
-        support_type: "CIA Supported"
-    },
-    {
-        name: "Palestine",
-        year: 2006,
-        description: "After the militant group Hamas won a free and fair democratic election, the U.S. refused to accept the results. It imposed sanctions and covertly supported the rival Fatah party in its subsequent violent conflict with Hamas, undermining the democratic outcome.",
-        id: "275", // Palestine
-        support_type: "CIA Supported"
-    },
-    {
-        name: "Honduras",
-        year: 2009,
-        description: "Following the military coup that ousted democratically elected President Manuel Zelaya, the U.S. government refused to legally designate it a 'military coup.' This allowed the U.S. to continue sending aid, providing tacit support for the success of the anti-democratic regime.",
-        id: "340", // Honduras
-        support_type: "CIA Supported"
-    },
-    {
-        name: "Syria",
-        year: 2012,
-        description: "Operation Timber Sycamore. The CIA ran a multi-billion dollar covert operation to arm and train Syrian rebels fighting to overthrow the government of Bashar al-Assad. The program fueled the civil war and some advanced weapons fell into the hands of extremists.",
-        id: "760", // Syria
-        support_type: "CIA Supported"
     }
 ];
 
@@ -337,6 +435,7 @@ const countriesData = [
         const countryNameEl = document.getElementById('country-name');
         const countryYearEl = document.getElementById('country-year');
         const countryDescriptionEl = document.getElementById('country-description');
+        const countrySourcesEl = document.getElementById('country-sources');
 
         // --- 3. D3 MAP SETUP ---
         const svg = d3.select("svg#world-map");
@@ -350,6 +449,7 @@ const countriesData = [
 
         const path = d3.geoPath().projection(projection);
         const g = svg.append("g");
+        const dots = svg.append("g"); // islands too small to see; drawn above the countries
 
         // Load the world map data
         d3.json("https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json")
@@ -391,6 +491,27 @@ const countriesData = [
             }
         });
 
+        const HIGHLIGHT_CLASS = {
+            "CIA Supported": "country-highlighted",
+            "Overt American Support": "country-highlighted-overt",
+            "Direct U.S. Rule": "country-highlighted-direct"
+        };
+
+        function showSources(sources) {
+            countrySourcesEl.textContent = sources.length ? "Sources: " : "";
+            countrySourcesEl.classList.toggle('hidden', !sources.length);
+            sources.forEach((source, i) => {
+                if (i) countrySourcesEl.append("; ");
+                const link = document.createElement('a');
+                link.href = source.url;
+                link.target = "_blank";
+                link.rel = "noopener";
+                link.className = "underline hover:text-white";
+                link.textContent = source.label;
+                countrySourcesEl.append(link);
+            });
+        }
+
         function handleSequence() {
             if (currentIndex >= countriesData.length) {
                 instructions.textContent = "End of sequence. Press Reset or 'R' to start again.";
@@ -408,14 +529,19 @@ const countriesData = [
             countryNameEl.textContent = country.name;
             countryYearEl.textContent = `Year: ${country.year}`;
             countryDescriptionEl.textContent = country.description;
+            showSources(country.sources || []);
 
-            // Highlight the country on the map
-            const countryElement = d3.select(`#country-${country.id}`);
-            
-            // One color at a time: a country can come up again with the other kind of support.
-            const overt = country.support_type === "Overt American Support";
-            countryElement.classed('country-highlighted-overt', overt);
-            countryElement.classed('country-highlighted', !overt); // CIA Supported (dark red)
+            // Highlight the country on the map. One color at a time: a country can
+            // come up again with another kind of support.
+            const highlight = HIGHLIGHT_CLASS[country.support_type];
+            if (country.id) {
+                const countryElement = d3.select(`#country-${country.id}`);
+                for (const c of Object.values(HIGHLIGHT_CLASS)) countryElement.classed(c, c === highlight);
+            }
+            for (const place of country.markers || []) {
+                const [x, y] = projection(place);
+                dots.append("circle").attr("class", highlight).attr("cx", x).attr("cy", y).attr("r", 5);
+            }
 
             // Increment index for next spacebar press
             currentIndex++;
@@ -427,10 +553,13 @@ const countriesData = [
             // Reset all countries
             d3.selectAll(".country")
                 .classed('country-highlighted', false)
-                .classed('country-highlighted-overt', false) // Also remove the new overt support class
+                .classed('country-highlighted-overt', false)
+                .classed('country-highlighted-direct', false)
                 .transition()
                 .duration(500)
                 .attr("fill", "#4a5568"); // Reset to default color
+
+            dots.selectAll("circle").remove();
 
             // Reset UI
             infoBox.classList.add('hidden');
