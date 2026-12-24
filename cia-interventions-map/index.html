@@ -590,6 +590,24 @@ const countriesData = [
         ]
     },
     {
+        name: "Mexico (\"Dirty War\")",
+        year: 1965, // for the order of the list
+        years: "mid-1960s to 1970s", // shown instead of the year
+        description: "In its \"Dirty War\" on leftists, Mexico's one-party government tortured and killed prisoners, threw some from planes into the Pacific, and made hundreds disappear. The CIA had recruited twelve agents at the top of that government, including President Gustavo Díaz Ordaz and his successor, Luis Echeverría, and paid its informants there. The secret police, who led much of the terror, worked closely with the CIA, a central source of the intelligence used against dissidents and armed groups. The CIA station chief reportedly gave Díaz Ordaz a daily report on \"enemies of the nation\". When government forces shot student protesters at Tlatelolco in 1968, the CIA passed on the false claim that the students had fired first.",
+        id: "484",
+        category: "Supported Authoritarian Government",
+        us_role: "Covert",
+        sources: [
+            { label: "Jefferson Morley, \"LITEMPO: The CIA's Eyes on Tlatelolco\", National Security Archive (2006)", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB204/index.htm" },
+            { label: "Kate Doyle, \"The Tlatelolco Massacre\", National Security Archive (2003)", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB99/index.htm" },
+            { label: "Jefferson Morley, Our Man in Mexico (2008)", url: "https://kansaspress.ku.edu/9780700617906/" },
+            { label: "National Security Archive on the secret police and the CIA", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB307/" },
+            { label: "National Security Archive on Luis Echeverría (2022)", url: "https://nsarchive.gwu.edu/briefing-book/mexico/2022-09-30/echeverrias-legacy-co-opt-and-control" },
+            { label: "Kate Doyle and Claire Dorfman, \"Fifty Years of Silence\", National Security Archive (2024)", url: "https://nsarchive.gwu.edu/briefing-book/mexico/2024-12-20/fifty-years-silence-mexico-faces-legacy-its-dirty-war" },
+            { label: "Human Rights Watch, \"Help Mexico Put 'Dirty War' to Rest\" (2004)", url: "https://www.hrw.org/news/2004/03/03/help-mexico-put-dirty-war-rest" }
+        ]
+    },
+    {
         name: "Ghana",
         year: 1966,
         description: "The army and police overthrew President Kwame Nkrumah and set up a military government. The CIA had advised and supported the plotters. A White House aide wrote in 1965 that they were \"keeping us briefed\" and that the U.S. had helped \"set up the situation\" by refusing Nkrumah aid.",
@@ -612,19 +630,6 @@ const countriesData = [
         sources: [
             { label: "William Blum, Killing Hope (2004), ch. 35", url: "https://archive.org/details/killinghopeusmil0000blum" },
             { label: "State Department, document 292", url: "https://history.state.gov/historicaldocuments/frus1969-76v29/d292" }
-        ]
-    },
-    {
-        name: "Mexico",
-        year: 1968,
-        description: "The CIA cultivated a network of paid informants at the top of Mexico's one-party government, including President Gustavo Díaz Ordaz. In the spring of 1968 the Pentagon sent the Mexican army radios and gunpowder. That October, government forces opened fire on student protesters at Tlatelolco in Mexico City, leaving hundreds dead or wounded. The CIA passed on the government's false claim that the students had fired first.",
-        id: "484",
-        category: "Supported Authoritarian Government",
-        us_role: "Both",
-        sources: [
-            { label: "Jefferson Morley, \"LITEMPO: The CIA's Eyes on Tlatelolco\", National Security Archive (2006)", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB204/index.htm" },
-            { label: "Kate Doyle, \"The Tlatelolco Massacre\", National Security Archive (2003)", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB99/index.htm" },
-            { label: "Jefferson Morley, Our Man in Mexico (2008)", url: "https://kansaspress.ku.edu/9780700617906/" }
         ]
     },
     {
@@ -943,7 +948,7 @@ const countriesData = [
             instructions.classList.add('hidden');
             infoBox.classList.remove('hidden');
             countryNameEl.textContent = country.name;
-            countryYearEl.textContent = `Year: ${country.year}`;
+            countryYearEl.textContent = country.years ? `Years: ${country.years}` : `Year: ${country.year}`;
             countryRoleEl.textContent = ROLE_TEXT[country.us_role] || "";
             countryRoleEl.classList.toggle('hidden', !country.us_role);
             countryDescriptionEl.textContent = country.description;
