@@ -29,11 +29,16 @@
             stroke: #e2e8f0; /* Light border for contrast */
         }
         
-        .country-highlighted-overt {
+        .country-highlighted-supported {
             fill: #1e40af; /* Dark Blue (Tailwind blue-800) */
             stroke: #e2e8f0; /* Light border for contrast */
         }
         
+        .country-highlighted-replaced {
+            fill: #a855f7; /* Purple */
+            stroke: #e2e8f0; /* Light border for contrast */
+        }
+
         .country-highlighted-direct {
             fill: #d97706; /* Amber */
             stroke: #e2e8f0; /* Light border for contrast */
@@ -67,6 +72,7 @@
             <div id="info-box" class="hidden h-64 lg:h-auto overflow-y-auto space-y-3 p-5 bg-gray-900 rounded-lg shadow-inner">
                 <h2 id="country-name" class="text-2xl font-bold text-teal-300"></h2>
                 <p id="country-year" class="text-xl font-medium text-gray-400"></p>
+                <p id="country-role" class="hidden text-sm font-semibold text-gray-300"></p>
                 <p id="country-description" class="text-base text-gray-300"></p>
                 <p id="country-sources" class="hidden text-sm text-gray-400"></p>
             </div>
@@ -78,9 +84,10 @@
 
             <!-- Color key: the same colors as the .country-highlighted classes -->
             <ul class="space-y-2 text-sm text-gray-300">
-                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-sm" style="background-color: #991b1b; border: 1px solid #e2e8f0;"></span>Covert U.S. support</li>
-                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-sm" style="background-color: #1e40af; border: 1px solid #e2e8f0;"></span>Overt American support</li>
-                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-sm" style="background-color: #d97706; border: 1px solid #e2e8f0;"></span>Direct U.S. rule</li>
+                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #991b1b; border: 1px solid #e2e8f0;"></span>Helped overthrow or block an elected or reformist government</li>
+                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #a855f7; border: 1px solid #e2e8f0;"></span>Helped replace one authoritarian government with another</li>
+                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #1e40af; border: 1px solid #e2e8f0;"></span>Supported an authoritarian government</li>
+                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #d97706; border: 1px solid #e2e8f0;"></span>Ruled directly</li>
             </ul>
         </div>
 
@@ -102,7 +109,7 @@ const countriesData = [
         year: 1898,
         description: "Annexed five years after politicians with sugar interests, helped by the landing of U.S. Marines, overthrew Queen Liliʻuokalani. Its governors were appointed, and the army ruled under martial law for much of World War II. It became a state in 1959.",
         id: null,
-        support_type: "Direct U.S. Rule",
+        category: "Direct U.S. Rule",
         markers: [[-157.8,21.3]], // [longitude, latitude]
         sources: [
             { label: "National Archives", url: "https://www.archives.gov/education/lessons/hawaii-petition" },
@@ -114,9 +121,10 @@ const countriesData = [
         year: 1898,
         description: "The U.S. took the Philippines from Spain and fought Filipinos who wanted independence. As many as 200,000 civilians died from violence, famine and disease. U.S. forces burned villages, used torture and forced civilians into camps. Independence came in 1946.",
         id: "608",
-        support_type: "Direct U.S. Rule",
+        category: "Direct U.S. Rule",
         sources: [
-            { label: "State Department", url: "https://history.state.gov/milestones/1899-1913/war" }
+            { label: "State Department", url: "https://history.state.gov/milestones/1899-1913/war" },
+            { label: "William Blum, Killing Hope (2004), ch. 4", url: "https://archive.org/details/killinghopeusmil0000blum" }
         ]
     },
     {
@@ -124,7 +132,7 @@ const countriesData = [
         year: 1898,
         description: "Taken from Spain. Washington appointed the governor until 1948. That year a law signed by the U.S.-appointed governor made it a crime to display the Puerto Rican flag or advocate independence. Puerto Rico is still a U.S. territory.",
         id: "630",
-        support_type: "Direct U.S. Rule",
+        category: "Direct U.S. Rule",
         markers: [[-66.4,18.2]], // [longitude, latitude]
         sources: [
             { label: "José Trías Monge, Puerto Rico: The Trials of the Oldest Colony in the World (1997)", url: "https://archive.org/details/puertoricotrials00tria" },
@@ -136,7 +144,7 @@ const countriesData = [
         year: 1898,
         description: "Taken from Spain and run by the U.S. Navy until 1950, apart from the Japanese occupation in World War II. Its governors were appointed by Washington until a 1968 law allowed elections. Guam is still a U.S. territory.",
         id: null,
-        support_type: "Direct U.S. Rule",
+        category: "Direct U.S. Rule",
         markers: [[144.8,13.45]], // [longitude, latitude]
         sources: [
             { label: "Robert Rogers, Destiny's Landfall: A History of Guam (1995)", url: "https://archive.org/details/destinyslandfall0000roge" },
@@ -148,7 +156,7 @@ const countriesData = [
         year: 1900,
         description: "Governed by the U.S. Navy until 1951. Washington appointed its governors until 1978. It is still a U.S. territory.",
         id: null,
-        support_type: "Direct U.S. Rule",
+        category: "Direct U.S. Rule",
         markers: [[-170.7,-14.3]], // [longitude, latitude]
         sources: [
             { label: "J. A. C. Gray, Amerika Samoa (1960)", url: "https://archive.org/details/amerikasamoahist0000gray" },
@@ -160,7 +168,8 @@ const countriesData = [
         year: 1908,
         description: "While President Cipriano Castro was abroad, Vice President Juan Vicente Gómez seized power. His government told Washington that a U.S. warship at La Guaira would be convenient. The U.S. sent warships and a special envoy to restore relations. Gómez ruled as a dictator until his death in 1935.",
         id: "862",
-        support_type: "Overt American Support",
+        category: "Replaced Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "State Department, document 582", url: "https://history.state.gov/historicaldocuments/frus1909/d582" },
             { label: "Brian McBeth, Gunboats, Corruption, and Claims (2001)", url: "https://archive.org/details/gunboatscorrupti0000mcbe" }
@@ -171,7 +180,8 @@ const countriesData = [
         year: 1915,
         description: "U.S. Marines occupied Haiti from 1915 to 1934. Washington forced the election of a pro-American president, Philippe Sudré Dartiguenave. When the legislature rejected a U.S.-backed constitution allowing foreign land ownership, the U.S. had him dissolve it. It did not meet again until 1929.",
         id: "332",
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "State Department", url: "https://history.state.gov/milestones/1914-1920/haiti" }
         ]
@@ -181,7 +191,7 @@ const countriesData = [
         year: 1917,
         description: "Bought from Denmark for $25 million. Navy governors ruled until 1931, and islanders could not elect their governor until 1970. They are still a U.S. territory.",
         id: null,
-        support_type: "Direct U.S. Rule",
+        category: "Direct U.S. Rule",
         markers: [[-64.8,18]], // [longitude, latitude]
         sources: [
             { label: "William Boyer, America's Virgin Islands (1983)", url: "https://archive.org/details/americasvirginis0000boye" }
@@ -192,12 +202,14 @@ const countriesData = [
         year: 1930,
         description: "Rafael Trujillo, trained by U.S. Marines during the American occupation, won the presidency in an election marked by intimidation. The U.S. minister reported more votes for him than there were voters. Washington recognized him and promised \"the most friendly relations\". He ruled until 1961.",
         id: "214",
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "State Department, document 819", url: "https://history.state.gov/historicaldocuments/frus1930v02/d819" },
             { label: "State Department, document 825", url: "https://history.state.gov/historicaldocuments/frus1930v02/d825" },
             { label: "State Department, document 828", url: "https://history.state.gov/historicaldocuments/frus1930v02/d828" },
-            { label: "History.com", url: "https://www.history.com/articles/rafael-trujillo" }
+            { label: "History.com", url: "https://www.history.com/articles/rafael-trujillo" },
+            { label: "William Blum, Killing Hope (2004), ch. 29", url: "https://archive.org/details/killinghopeusmil0000blum" }
         ]
     },
     {
@@ -205,7 +217,8 @@ const countriesData = [
         year: 1934,
         description: "The U.S. withheld recognition from the reformist government of Ramón Grau San Martín. Ambassador Sumner Welles told army chief Fulgencio Batista that he was \"the only individual in Cuba today who represented authority\". In January 1934 Batista forced Grau out, and the U.S. recognized the new government within days. Batista dominated Cuban politics for years afterward.",
         id: "192",
-        support_type: "Overt American Support",
+        category: "Overthrew Elected Government",
+        us_role: "Both",
         sources: [
             { label: "State Department, document 428", url: "https://history.state.gov/historicaldocuments/frus1933v05/d428" },
             { label: "State Department, document 103", url: "https://history.state.gov/historicaldocuments/frus1934v05/d103" },
@@ -217,7 +230,8 @@ const countriesData = [
         year: 1936,
         description: "The U.S. installed Anastasio Somoza García at the head of the National Guard it had created and trained. In 1936 he used the Guard to overthrow President Juan Bautista Sacasa. The U.S. went on to support the Somoza family's dictatorship until the Sandinista revolution of 1979.",
         id: "558", // Nicaragua
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "Richard Millett, Guardians of the Dynasty (1977)", url: "https://archive.org/details/guardiansofdynas0000mill" },
             { label: "Bernard Diederich, Somoza and the Legacy of U.S. Involvement in Central America (1981)", url: "https://archive.org/details/somozalegacyofus0000died" }
@@ -228,7 +242,7 @@ const countriesData = [
         year: 1945,
         description: "Kept under U.S. rule after World War II. The American administration could overrule any decision of the local government. Okinawa was returned to Japan in 1972 and still hosts large U.S. bases.",
         id: null,
-        support_type: "Direct U.S. Rule",
+        category: "Direct U.S. Rule",
         markers: [[127.9,26.5]], // [longitude, latitude]
         sources: [
             { label: "Nicholas Sarantakes, Keystone: The American Occupation of Okinawa (2000)", url: "https://archive.org/details/keystoneamerican0000sara" }
@@ -239,7 +253,7 @@ const countriesData = [
         year: 1947,
         description: "Administered by the U.S. for the United Nations. The U.S. had moved the people of Bikini Atoll away in 1946 to test atomic bombs, which left it dangerous to live on. U.S. administration ended between 1986 and 1994.",
         id: null,
-        support_type: "Direct U.S. Rule",
+        category: "Direct U.S. Rule",
         markers: [[158.2,6.9],[171.2,7.1]], // [longitude, latitude]
         sources: [
             { label: "Jonathan Weisgall, Operation Crossroads (1994)", url: "https://archive.org/details/operationcrossro0000weis" },
@@ -248,37 +262,68 @@ const countriesData = [
         ]
     },
     {
+        name: "South Korea",
+        year: 1948,
+        description: "The U.S. flew Syngman Rhee home in 1945, suppressed a rival government set up by Koreans, and backed him as president from 1948. By 1950 he held about 14,000 political prisoners. U.S. diplomat Gregory Henderson wrote that Rhee's forces killed \"probably over 100,000\" people without trial during the Korean War. Rhee ruled until 1960.",
+        id: "410",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 5", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "Gregory Henderson, Korea: The Politics of the Vortex (1968)", url: "https://archive.org/details/bwb_T5-BBZ-401" }
+        ]
+    },
+    {
         name: "Syria",
         year: 1949,
         description: "Undercover CIA officer Stephen Meade cultivated army chief Husni al-Za'im and suggested a coup to him. Za'im then overthrew the elected president, Shukri al-Quwatli.",
         id: "760",
-        support_type: "CIA Supported",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
         sources: [
             { label: "Hugh Wilford, America's Great Game (2013)", url: "https://archive.org/details/americasgreatgam0000wilf" },
             { label: "Itamar Rabinovich, The Road Not Taken (1991)", url: "https://archive.org/details/roadnottakenearl0000rabi" }
         ]
     },
     {
+        name: "Taiwan",
+        year: 1949,
+        description: "The U.S. gave Chiang Kai-shek's Nationalists about $3 billion in money and arms by 1949, when they lost China and fled to Taiwan. Their troops had already massacred as many as 28,000 Taiwanese in 1947. The U.S. signed a defense treaty with Chiang in 1954. He ruled under martial law until his death in 1975.",
+        id: "158",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 1", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "State Department", url: "https://history.state.gov/milestones/1953-1960/taiwan-strait-crises" },
+            { label: "George Kerr, Formosa Betrayed (1965)", url: "https://archive.org/details/formosabetrayed0000geor" }
+        ]
+    },
+    {
         name: "Iran",
         year: 1953,
-        description: "The CIA and British intelligence overthrew the elected government of Mohammad Mosaddegh. The Shah then ruled as an authoritarian monarch until the revolution of 1979.",
+        description: "The CIA and British intelligence overthrew the elected government of Mohammad Mosaddegh and restored the Shah to full power. The CIA and Israel guided the creation of his secret police, SAVAK, which routinely used torture. In 1976 Amnesty International said that no country had \"a worse record in human rights than Iran\". The Shah ruled until the revolution of 1979.",
         id: "364",
-        support_type: "CIA Supported",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
         sources: [
             { label: "National Security Archive", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/" },
-            { label: "Mark Gasiorowski, “The 1953 Coup d'État in Iran” (1987)", url: "https://doi.org/10.1017/S0020743800056737" }
+            { label: "Mark Gasiorowski, “The 1953 Coup d'État in Iran” (1987)", url: "https://doi.org/10.1017/S0020743800056737" },
+            { label: "William Blum, Killing Hope (2004), ch. 9", url: "https://archive.org/details/killinghopeusmil0000blum" }
         ]
     },
     {
         name: "Guatemala",
         year: 1954,
-        description: "Operation PBSUCCESS. The CIA armed and trained a paramilitary force to overthrow the democratically elected President Jacobo Árbenz, whose land reforms had targeted the United Fruit Company. The coup installed a military dictatorship.",
+        description: "The CIA armed and trained a force to overthrow the elected president, Jacobo Árbenz, whose land reform had targeted the United Fruit Company. CIA planes bombed the country. Thousands were arrested after the coup, and many were tortured or killed. Four decades of mostly military rule and death squads followed, with more than 200,000 victims. In 1982 President Reagan said the dictator Efraín Ríos Montt, whose army was massacring Maya villagers, was getting \"a bad deal\".",
         id: "320", // Guatemala
-        support_type: "CIA Supported",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
         sources: [
             { label: "National Security Archive", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB4/" },
             { label: "Piero Gleijeses, Shattered Hope (1991)", url: "https://archive.org/details/shatteredhopegua0000glei" },
-            { label: "Nick Cullather, Secret History: The CIA's Classified Account (1999)", url: "https://archive.org/details/secrethistorycia00cull_0" }
+            { label: "Nick Cullather, Secret History: The CIA's Classified Account (1999)", url: "https://archive.org/details/secrethistorycia00cull_0" },
+            { label: "William Blum, Killing Hope (2004), ch. 10 and 37", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "William Blum, Rogue State (2005), ch. 17", url: "https://archive.org/details/roguestateguidet0000blum" }
         ]
     },
     {
@@ -286,7 +331,8 @@ const countriesData = [
         year: 1954,
         description: "The U.S. provided decades of overt military and economic support to the 35-year military dictatorship of General Alfredo Stroessner, valuing his staunch anti-communist stance despite his regime's severe human rights abuses.",
         id: "600", // Paraguay
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "State Department, document 564", url: "https://history.state.gov/historicaldocuments/frus1969-76ve10/d564" },
             { label: "Mora and Cooney, Paraguay and the United States (2007)", url: "https://doi.org/10.1515/9780820380056" }
@@ -295,14 +341,51 @@ const countriesData = [
     {
         name: "South Vietnam",
         year: 1955,
-        description: "With U.S. backing, Ngô Đình Diệm made himself president through a referendum he claimed to have won with 98 percent. No campaigning against him was allowed, and the U.S. embassy called it \"in one sense a travesty on democratic procedures\". He ruled as an autocrat until 1963, when he was killed in a coup the U.S. had encouraged.",
+        description: "With U.S. backing, Ngô Đình Diệm made himself president through a referendum he claimed to have won with 98 percent. No campaigning against him was allowed, and the U.S. embassy called it \"in one sense a travesty on democratic procedures\". He ruled as an autocrat until 1963.",
         id: "704",
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "State Department, document 278", url: "https://history.state.gov/historicaldocuments/frus1955-57v01/d278" },
             { label: "National Archives", url: "https://visit.archives.gov/whats-on/explore-exhibits/episode-2-eisenhower-backs-diem" },
-            { label: "1963 cable", url: "https://history.state.gov/historicaldocuments/frus1961-63v03/d281" },
-            { label: "Howard Jones, Death of a Generation (2003)", url: "https://archive.org/details/deathofgeneratio0000jone" }
+            { label: "William Blum, Killing Hope (2004), ch. 19", url: "https://archive.org/details/killinghopeusmil0000blum" }
+        ]
+    },
+    {
+        name: "Jordan",
+        year: 1957,
+        description: "King Hussein dismissed his prime minister, declared martial law and abolished all political opposition. The U.S. sent the Sixth Fleet to the region in his support. That year the CIA began paying him in secret, at first millions of dollars a year. The payments lasted 20 years.",
+        id: "400",
+        category: "Supported Authoritarian Government",
+        us_role: "Both",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 13", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "Press report on the payments, 1977 (CIA archive)", url: "https://www.cia.gov/readingroom/document/cia-rdp99-00498r000100050113-4" }
+        ]
+    },
+    {
+        name: "Thailand",
+        year: 1958,
+        description: "Field Marshal Sarit Thanarat abolished the constitution and parliament and declared martial law. The U.S. embassy wrote that Washington need not \"feel self-conscious about our support of an authoritarian government in Thailand based almost entirely on military strength\". Military rule lasted until 1973, while Thailand hosted large U.S. bases for the Vietnam War.",
+        id: "764",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
+        sources: [
+            { label: "State Department, document 498", url: "https://history.state.gov/historicaldocuments/frus1958-60v15/d498" },
+            { label: "State Department, document 534", url: "https://history.state.gov/historicaldocuments/frus1958-60v15/d534" },
+            { label: "William Blum, Rogue State (2005), ch. 17", url: "https://archive.org/details/roguestateguidet0000blum" }
+        ]
+    },
+    {
+        name: "Haiti",
+        year: 1959,
+        description: "U.S. Marines trained the army of the dictator François \"Papa Doc\" Duvalier and helped it crush a landing by rebels. The State Department had told the Marine commander to \"help keep Duvalier in power\". His son, Jean-Claude, received the same support. Their regime tortured and killed opponents until it fell in 1986.",
+        id: "332",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 22 and 55", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "Human Rights Watch", url: "https://www.hrw.org/report/2011/04/14/haitis-rendezvous-history/case-jean-claude-duvalier" }
         ]
     },
     {
@@ -310,12 +393,39 @@ const countriesData = [
         year: 1960,
         description: "The CIA plotted to assassinate the elected prime minister, Patrice Lumumba, and funded army chief Joseph Mobutu, who seized power. The CIA station chief urged the \"arrest or other more permanent disposal of Lumumba\". Mobutu's soldiers captured him, and he was sent to his enemies in Katanga and shot.",
         id: "180",
-        support_type: "CIA Supported",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
         sources: [
             { label: "State Department, document 1", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d1" },
             { label: "State Department, document 19", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d19" },
             { label: "State Department, document 25", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d25" },
-            { label: "Gerard and Kuklick, Death in the Congo (2015)", url: "https://doi.org/10.4159/harvard.9780674735729" }
+            { label: "Gerard and Kuklick, Death in the Congo (2015)", url: "https://doi.org/10.4159/harvard.9780674735729" },
+            { label: "William Blum, Killing Hope (2004), ch. 26", url: "https://archive.org/details/killinghopeusmil0000blum" }
+        ]
+    },
+    {
+        name: "Laos",
+        year: 1960,
+        description: "The CIA picked General Phoumi Nosavan as its strongman and stuffed ballot boxes to help him. In December 1960 it backed the overthrow of the neutral prime minister, Souvanna Phouma. The CIA then built a secret army of at least 30,000, and U.S. planes dropped more than 2 million tons of bombs on Laos.",
+        id: "418",
+        category: "Overthrew Elected Government",
+        us_role: "Both",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 21", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "William Blum, Rogue State (2005), ch. 17", url: "https://archive.org/details/roguestateguidet0000blum" },
+            { label: "State Department, document 461", url: "https://history.state.gov/historicaldocuments/frus1958-60v16/d461" }
+        ]
+    },
+    {
+        name: "Morocco",
+        year: 1961,
+        description: "King Hassan II jailed, tortured and killed his critics with steady U.S. support. A former secret policeman said that CIA officers helped build the secret police in the 1960s. An exiled Moroccan officer said that in 1983 the CIA told the king about a general who was plotting against him, and that the king had the general killed. Hassan ruled until 1999.",
+        id: "504",
+        category: "Supported Authoritarian Government",
+        us_role: "Both",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 46", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "The Nation, “Morocco's Dirty War”", url: "https://www.thenation.com/article/archive/moroccos-dirty-war/" }
         ]
     },
     {
@@ -323,71 +433,186 @@ const countriesData = [
         year: 1963,
         description: "In 1962 President Kennedy ordered the CIA to prepare a coup against Abd al-Karim Qasim. U.S. officers cultivated the Ba'athist student group whose strike set off the 1963 coup. A Ba'ath leader reportedly said his party \"came to power on a CIA train\". The new regime hunted down and killed communists, reportedly using names supplied by the CIA.",
         id: "368",
-        support_type: "CIA Supported",
+        category: "Replaced Authoritarian Government",
+        us_role: "Covert",
         sources: [
             { label: "Brandon Wolfe-Hunnicutt, “Embracing Regime Change in Iraq” (2015)", url: "https://doi.org/10.1093/dh/dht121" },
             { label: "Weldon Matthews, “The Kennedy Administration, Counterinsurgency, and Iraq's First Ba'thist Regime” (2011)", url: "https://doi.org/10.1017/S0020743811000882" },
             { label: "Bryan Gibson, Sold Out? (2015)", url: "https://doi.org/10.1057/9781137517159" },
             { label: "Andrew and Patrick Cockburn, Out of the Ashes (1999)", url: "https://archive.org/details/outofashesresurr0000cock" },
-            { label: "Farouk-Sluglett and Sluglett, Iraq Since 1958 (2001)", url: "https://archive.org/details/iraqsince1958fro0000faro" }
+            { label: "Farouk-Sluglett and Sluglett, Iraq Since 1958 (2001)", url: "https://archive.org/details/iraqsince1958fro0000faro" },
+            { label: "William Blum, Rogue State (2005), ch. 17", url: "https://archive.org/details/roguestateguidet0000blum" }
+        ]
+    },
+    {
+        name: "Ecuador",
+        year: 1963,
+        description: "The CIA helped drive out two presidents who would not break with Cuba or crack down on the left. A U.S. plan proposed telling military leaders that removing President Arosemena would not harm relations. The junta that overthrew him banned communism, canceled elections and made arrests with the help of a CIA list.",
+        id: "218",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 25", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "State Department, document 106", url: "https://history.state.gov/historicaldocuments/frus1961-63v10-12mSupp/d106" },
+            { label: "Philip Agee, Inside the Company: CIA Diary (1975)", url: "https://archive.org/details/insidecompanycia00agee" }
+        ]
+    },
+    {
+        name: "Guatemala",
+        year: 1963,
+        description: "The Kennedy administration backed a military coup by Colonel Enrique Peralta Azurdia. It wanted to stop an election that the reformist former president, Juan José Arévalo, was expected to win. U.S. officers went on to train and equip the army for a campaign of terror that killed thousands.",
+        id: "320",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 37", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "“Making Peaceful Revolution Impossible: Kennedy, Arévalo, the 1963 Coup in Guatemala”, Journal of Cold War Studies (2022)", url: "https://muse.jhu.edu/article/843080" }
+        ]
+    },
+    {
+        name: "South Vietnam",
+        year: 1963,
+        description: "When Diệm became a liability, Washington told his generals that it was ready to stop supporting him and would back them during a change of government. A CIA officer kept in touch with the plotters and brought them money during the coup. They killed Diệm, and a military junta took over. Generals ran the country for most of the time until its defeat in 1975.",
+        id: "704",
+        category: "Replaced Authoritarian Government",
+        us_role: "Covert",
+        sources: [
+            { label: "State Department, document 281", url: "https://history.state.gov/historicaldocuments/frus1961-63v03/d281" },
+            { label: "National Security Archive", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB101/index.htm" },
+            { label: "Howard Jones, Death of a Generation (2003)", url: "https://archive.org/details/deathofgeneratio0000jone" },
+            { label: "William Blum, Killing Hope (2004), ch. 19", url: "https://archive.org/details/killinghopeusmil0000blum" }
         ]
     },
     {
         name: "Brazil",
         year: 1964,
-        description: "The U.S. government, with CIA support, backed the military coup that overthrew the democratically elected President João Goulart, whose land reform policies and neutral stance in the Cold War were opposed by Washington. A 21-year military dictatorship followed.",
+        description: "The U.S. encouraged the military coup against President João Goulart. It sent a naval task force toward Brazil and prepared arms and fuel for the plotters. Ambassador Lincoln Gordon called the coup \"a great victory for the free world\". The dictatorship lasted 21 years and used torture and death squads. By 1969 the U.S. had trained more than 100,000 Brazilian police.",
         id: "076", // Brazil
-        support_type: "CIA Supported",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
         sources: [
-            { label: "National Security Archive, with President Johnson's tape", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB118/index.htm" }
+            { label: "National Security Archive, with President Johnson's tape", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB118/index.htm" },
+            { label: "William Blum, Killing Hope (2004), ch. 27", url: "https://archive.org/details/killinghopeusmil0000blum" }
         ]
     },
     {
         name: "British Guiana",
         year: 1964,
-        description: "The CIA secretly financed Forbes Burnham's campaign to defeat the elected leader, Cheddi Jagan. It went on funding Burnham after he won. In 1968 Washington learned that he planned to use fraudulent absentee ballots. It advised against it but did not try to stop him. Burnham ruled Guyana until his death in 1985.",
+        description: "The CIA financed an 80-day strike against the elected leader, Cheddi Jagan, and secretly funded his rival, Forbes Burnham. Washington also pressed Britain to change the voting system so that Jagan would lose. The CIA went on funding Burnham, who kept power through fraudulent elections until his death in 1985.",
         id: "328",
-        support_type: "CIA Supported",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
         sources: [
             { label: "State Department, document 370", url: "https://history.state.gov/historicaldocuments/frus1964-68v32/d370" },
-            { label: "National Security Archive", url: "https://nsarchive.gwu.edu/node/3371" }
+            { label: "National Security Archive", url: "https://nsarchive.gwu.edu/node/3371" },
+            { label: "William Blum, Killing Hope (2004), ch. 16", url: "https://archive.org/details/killinghopeusmil0000blum" }
+        ]
+    },
+    {
+        name: "Bolivia",
+        year: 1964,
+        description: "General René Barrientos overthrew President Víctor Paz Estenssoro. Blum writes that the CIA and the Pentagon wanted Paz out, and that Barrientos worked closely with a U.S. officer attached to the CIA. The army then occupied the mining camps, killing 70 miners in one raid. The CIA gave Barrientos $600,000 to win the 1966 election.",
+        id: "068",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 36", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "State Department, document 147", url: "https://history.state.gov/historicaldocuments/frus1964-68v31/d147" }
         ]
     },
     {
         name: "Zaire",
         year: 1965,
-        description: "The CIA had paid Joseph Mobutu since 1960. When he proposed a second coup, it gave him \"carte blanche to act as he saw fit\". He ruled for more than 30 years with about $2 billion in U.S. aid, despite his corruption and brutality.",
+        description: "The CIA had paid Joseph Mobutu since 1960. When he proposed a second coup, it gave him \"carte blanche to act as he saw fit\". He ruled for more than 30 years with about $2 billion in U.S. aid, despite his corruption and brutality. George H. W. Bush called him \"our best friend in Africa\".",
         id: "180",
-        support_type: "CIA Supported",
+        category: "Overthrew Elected Government",
+        us_role: "Both",
         sources: [
             { label: "State Department, document 1", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d1" },
             { label: "State Department history", url: "https://history.state.gov/milestones/1961-1968/congo-decolonization" },
             { label: "Stephen Weissman, “What Really Happened in Congo” (2014)", url: "https://www.foreignaffairs.com/democratic-republic-congo/what-happened-congo-lumumba-mobutu" },
-            { label: "Christian Science Monitor, “Hard Lessons for the US in Zaire, Zambia” (1991)", url: "https://www.csmonitor.com/1991/1113/13222.html" }
+            { label: "Christian Science Monitor, “Hard Lessons for the US in Zaire, Zambia” (1991)", url: "https://www.csmonitor.com/1991/1113/13222.html" },
+            { label: "William Blum, Killing Hope (2004), ch. 42", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "William Blum, Rogue State (2005), ch. 17", url: "https://archive.org/details/roguestateguidet0000blum" }
         ]
     },
     {
         name: "Indonesia",
         year: 1965,
-        description: "After an alleged coup in October 1965, the Indonesian army and its allies killed 500,000 to 1 million people. Historian Geoffrey Robinson concludes that Western powers \"facilitated widespread violence including mass killings, and helped to consolidate the political power of the army\". A U.S. embassy officer passed on names of Communist leaders, and the ambassador approved secret money for an army-backed group leading the repression. General Suharto took power and ruled until 1998.",
+        description: "After an alleged coup in October 1965, the Indonesian army and its allies killed 500,000 to 1 million people. Historian Geoffrey Robinson concludes that Western powers \"facilitated widespread violence including mass killings\". U.S. officials gave the army lists of as many as 5,000 Communists. \"It really was a big help to the army,\" said Robert Martens of the U.S. embassy. General Suharto took power and ruled until 1998.",
         id: "360",
-        support_type: "CIA Supported",
+        category: "Replaced Authoritarian Government",
+        us_role: "Covert",
         sources: [
             { label: "Geoffrey Robinson, The Killing Season (2018), p. 177", url: "https://press.princeton.edu/titles/11135.html" },
             { label: "State Department, document 179", url: "https://history.state.gov/historicaldocuments/frus1964-68v26/d179" },
-            { label: "State Department, document 185", url: "https://history.state.gov/historicaldocuments/frus1964-68v26/d185" }
+            { label: "State Department, document 185", url: "https://history.state.gov/historicaldocuments/frus1964-68v26/d185" },
+            { label: "William Blum, Killing Hope (2004), ch. 31", url: "https://archive.org/details/killinghopeusmil0000blum" }
+        ]
+    },
+    {
+        name: "Dominican Republic",
+        year: 1965,
+        description: "In 1963 the army overthrew the elected president, Juan Bosch, reportedly after \"a wink from the U.S. Pentagon\". When a revolt tried to bring him back in 1965, President Johnson sent 23,000 troops to stop it. He then told the CIA to make sure the U.S. candidate won the next election. Joaquín Balaguer, once Trujillo's president, ruled for 12 years while police and soldiers tortured and killed opponents.",
+        id: "214",
+        category: "Overthrew Elected Government",
+        us_role: "Both",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 29", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "State Department, document 151", url: "https://history.state.gov/historicaldocuments/frus1964-68v32/d151" },
+            { label: "State Department, document 168", url: "https://history.state.gov/historicaldocuments/frus1964-68v32/d168" }
+        ]
+    },
+    {
+        name: "Ghana",
+        year: 1966,
+        description: "The army and police overthrew President Kwame Nkrumah and set up a military government. The CIA had advised and supported the plotters. A White House aide wrote in 1965 that they were \"keeping us briefed\" and that the U.S. had helped \"set up the situation\" by refusing Nkrumah aid.",
+        id: "288",
+        category: "Replaced Authoritarian Government",
+        us_role: "Covert",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 32", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "State Department, document 253", url: "https://history.state.gov/historicaldocuments/frus1964-68v24/d253" },
+            { label: "John Stockwell, In Search of Enemies (1978)", url: "https://archive.org/details/insearchofenemie00stoc" }
+        ]
+    },
+    {
+        name: "Greece",
+        year: 1967,
+        description: "Army colonels seized power two days before the campaign for an election the liberal opposition was expected to win. Their leader, George Papadopoulos, had reportedly been on the CIA payroll for about 15 years. The White House knew a coup was coming and did not act. The junta tortured thousands. President Nixon resumed full arms shipments in 1970, and the regime lasted until 1974.",
+        id: "300",
+        category: "Overthrew Elected Government",
+        us_role: "Both",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 35", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "State Department, document 292", url: "https://history.state.gov/historicaldocuments/frus1969-76v29/d292" }
+        ]
+    },
+    {
+        name: "Cambodia",
+        year: 1970,
+        description: "General Lon Nol overthrew the neutral head of state, Prince Sihanouk. The CIA had been cultivating Lon Nol, and U.S. commanders were told of the coup in advance and asked for support. Washington recognized him at once and invaded weeks later. U.S. bombing devastated the country before the Khmer Rouge took over in 1975.",
+        id: "116",
+        category: "Replaced Authoritarian Government",
+        us_role: "Both",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 20", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "William Shawcross, Sideshow", url: "https://archive.org/details/sideshowkissinge00shaw_0" },
+            { label: "Seymour Hersh, The Price of Power (1983)", url: "https://archive.org/details/priceofpowerkiss00hers" }
         ]
     },
     {
         name: "Bolivia",
         year: 1971,
-        description: "The White House approved $410,000 in secret funds for opponents of President Juan José Torres. The U.S. ambassador called it \"coup money\". Days after the CIA passed funds to the plotters, Colonel Hugo Banzer seized power. He ruled as a dictator until 1978.",
+        description: "The White House approved $410,000 in secret funds for opponents of President Juan José Torres. The U.S. ambassador called it \"coup money\". Days after the CIA passed funds to the plotters, Colonel Hugo Banzer seized power. When the plotters' radios failed, a U.S. officer let them use the U.S. Air Force's. Banzer ruled as a dictator until 1978, and his government used torture.",
         id: "068",
-        support_type: "CIA Supported",
+        category: "Replaced Authoritarian Government",
+        us_role: "Covert",
         sources: [
             { label: "State Department, document 76a", url: "https://history.state.gov/historicaldocuments/frus1969-76ve10/d76a" },
             { label: "State Department, document 107", url: "https://history.state.gov/historicaldocuments/frus1969-76ve10/d107" },
-            { label: "James Dunkerley, Rebellion in the Veins (1984)", url: "https://archive.org/details/rebellioninveins0000dunk" }
+            { label: "James Dunkerley, Rebellion in the Veins (1984)", url: "https://archive.org/details/rebellioninveins0000dunk" },
+            { label: "William Blum, Killing Hope (2004), ch. 36", url: "https://archive.org/details/killinghopeusmil0000blum" }
         ]
     },
     {
@@ -395,7 +620,8 @@ const countriesData = [
         year: 1972,
         description: "The U.S. provided massive, overt military and economic aid to the dictatorship of Ferdinand Marcos, who declared martial law in 1972. Marcos was a key anti-communist ally who hosted major U.S. military bases (Clark Air Base and Subic Bay).",
         id: "608", // Philippines
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "State Department, document 260", url: "https://history.state.gov/historicaldocuments/frus1969-76v20/d260" },
             { label: "Raymond Bonner, Waltzing with a Dictator (1987)", url: "https://archive.org/details/waltzingwithdict00bonn" }
@@ -404,38 +630,58 @@ const countriesData = [
     {
         name: "South Korea",
         year: 1972,
-        description: "The U.S. kept up its alliance with Park Chung-hee and its military aid after he declared martial law and gave himself near-total power. In 1980 Washington approved General Chun Doo-hwan's use of troops to retake Gwangju, where many civilians were killed.",
+        description: "The U.S. kept up its alliance with Park Chung-hee and its military aid after he declared martial law and gave himself near-total power. In 1980 Washington approved General Chun Doo-hwan's use of troops to retake Gwangju, where many civilians were killed. In 1981 President Reagan welcomed Chun to the White House.",
         id: "410",
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "State Department", url: "https://history.state.gov/historicaldocuments/frus1969-76v19p1/pressrelease" },
             { label: "Kim and Vogel, eds., The Park Chung Hee Era (2011)", url: "https://archive.org/details/parkchungheeerat0000unse" },
-            { label: "Tim Shorrock, “2 Days in May That Shattered Korean Democracy” (2020)", url: "https://www.thenation.com/article/world/two-days-in-may-that-shattered-korean-democracy/" }
+            { label: "Tim Shorrock, “2 Days in May That Shattered Korean Democracy” (2020)", url: "https://www.thenation.com/article/world/two-days-in-may-that-shattered-korean-democracy/" },
+            { label: "William Blum, Rogue State (2005), ch. 17", url: "https://archive.org/details/roguestateguidet0000blum" }
         ]
     },
     {
         name: "Chile",
         year: 1973,
-        description: "The CIA spent $8 million between 1970 and 1973 to undermine the elected government of Salvador Allende. Its director, William Colby, described the policy as \"maximum covert pressure\". It had already tried to provoke a coup in 1970. When General Pinochet seized power, the CIA supported his dictatorship, which lasted 17 years.",
+        description: "The CIA spent $8 million between 1970 and 1973 to undermine the elected government of Salvador Allende. Its director, William Colby, described the policy as \"maximum covert pressure\". It had already tried to provoke a coup in 1970. General Pinochet seized power in 1973 and ruled for 17 years with CIA support. More than 3,000 people were killed and tens of thousands tortured. Henry Kissinger told him: \"We are sympathetic with what you are trying to do here.\"",
         id: "152",
-        support_type: "CIA Supported",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
         sources: [
             { label: "CIA report", url: "https://irp.fas.org/cia/product/chile/index.html" },
             { label: "National Security Archive", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB437/" },
             { label: "William Colby's memo, 1973", url: "https://history.state.gov/historicaldocuments/frus1969-76ve16/d145" },
-            { label: "Senate report, Covert Action in Chile (1975)", url: "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94chile.pdf" }
+            { label: "Senate report, Covert Action in Chile (1975)", url: "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-94chile.pdf" },
+            { label: "William Blum, Killing Hope (2004), ch. 34", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "William Blum, Rogue State (2005), ch. 17", url: "https://archive.org/details/roguestateguidet0000blum" }
         ]
     },
     {
         name: "Uruguay",
         year: 1973,
-        description: "The U.S. trained and equipped Uruguay's police from 1964, and reports of torture grew as U.S.-trained officers rose. In 1973 President Bordaberry closed Congress and ruled with the military. U.S. security aid continued until 1977 while thousands were imprisoned and tortured.",
+        description: "The U.S. trained and equipped Uruguay's police from 1964. Dan Mitrione, who led the U.S. police mission, reportedly taught torture: \"The precise pain, in the precise place, in the precise amount, for the desired effect.\" In 1973 President Bordaberry closed Congress and ruled with the military. U.S. security aid continued until 1977 while thousands were imprisoned and tortured.",
         id: "858",
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "National Security Archive: before the coup", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB71/" },
             { label: "After the coup", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB309/index.htm" },
-            { label: "A. J. Langguth, Hidden Terrors (1978)", url: "https://archive.org/details/hiddenterrors00ajla" }
+            { label: "A. J. Langguth, Hidden Terrors (1978)", url: "https://archive.org/details/hiddenterrors00ajla" },
+            { label: "William Blum, Killing Hope (2004), ch. 33", url: "https://archive.org/details/killinghopeusmil0000blum" }
+        ]
+    },
+    {
+        name: "East Timor",
+        year: 1975,
+        description: "President Ford and Henry Kissinger met Indonesia's dictator, Suharto, the day before he invaded East Timor. \"We will understand and will not press you on the issue,\" Ford told him. Kissinger added: \"It is important that whatever you do succeeds quickly.\" Indonesia used American arms, and as many as 200,000 people died.",
+        id: "626",
+        category: "Supported Authoritarian Government",
+        us_role: "Both",
+        sources: [
+            { label: "National Security Archive", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB62/" },
+            { label: "William Blum, Killing Hope (2004), ch. 31", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "William Blum, Rogue State (2005), ch. 17", url: "https://archive.org/details/roguestateguidet0000blum" }
         ]
     },
     {
@@ -443,7 +689,8 @@ const countriesData = [
         year: 1976,
         description: "More than a month before the coup, the U.S. embassy let the plotters know that Washington would recognize their government. Afterward Henry Kissinger told them: \"If there are things that have to be done, you should do them quickly.\" The junta killed or \"disappeared\" up to 30,000 people.",
         id: "032",
-        support_type: "CIA Supported",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
         sources: [
             { label: "National Security Archive: what the U.S. knew", url: "https://nsarchive.gwu.edu/briefing-book/southern-cone/2021-03-23/argentinas-military-coup-what-us-knew" },
             { label: "Kissinger and the junta", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB104/index.htm" },
@@ -454,13 +701,15 @@ const countriesData = [
     {
         name: "El Salvador",
         year: 1980,
-        description: "The U.S. provided billions of dollars in overt military and economic aid to the military-led junta during its brutal civil war. This support included training counter-insurgency units responsible for massacres and widespread human rights abuses.",
+        description: "The U.S. spent about $6 billion supporting El Salvador's government and military during the civil war of 1980 to 1992. It trained units responsible for massacres. About 75,000 civilians died, most at the hands of the army and allied death squads.",
         id: "222", // El Salvador
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "UN Truth Commission report (1993)", url: "https://www.derechos.org/nizkor/salvador/informes/truth.html" },
             { label: "William LeoGrande, Our Own Backyard (1998)", url: "https://archive.org/details/ourownbackyardun0000will" },
-            { label: "Mark Danner, The Massacre at El Mozote (1994)", url: "https://archive.org/details/massacreatelmozo00dann" }
+            { label: "Mark Danner, The Massacre at El Mozote (1994)", url: "https://archive.org/details/massacreatelmozo00dann" },
+            { label: "William Blum, Killing Hope (2004), ch. 54", url: "https://archive.org/details/killinghopeusmil0000blum" }
         ]
     },
     {
@@ -468,7 +717,8 @@ const countriesData = [
         year: 1980,
         description: "Sergeant Samuel Doe seized power in a bloody coup. The U.S. gave his government $500 million between 1980 and 1985. Doe claimed victory in a fraudulent election in 1985, yet Secretary of State George Shultz called it \"quite open\". Doe ruled until he was killed in 1990.",
         id: "430",
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Overt",
         sources: [
             { label: "Human Rights Watch", url: "https://www.hrw.org/reports/1989/WR89/Liberia.htm" }
         ]
@@ -476,12 +726,14 @@ const countriesData = [
     {
         name: "South Africa",
         year: 1981,
-        description: "Under the 'Constructive Engagement' policy, the U.S. provided overt diplomatic and economic support to the racist apartheid regime, viewing it as a bulwark against communism and vetoing UN sanctions, despite domestic and international protest.",
+        description: "Under President Reagan's policy of \"constructive engagement\", the U.S. supported the apartheid government and vetoed UN sanctions against it. The CIA worked closely with South African intelligence and passed it information about the African National Congress, the main anti-apartheid movement.",
         id: "710", // South Africa
-        support_type: "Overt American Support",
+        category: "Supported Authoritarian Government",
+        us_role: "Both",
         sources: [
             { label: "Ungar and Vale, “South Africa: Why Constructive Engagement Failed” (1985)", url: "https://www.foreignaffairs.com/articles/south-africa/1985-12-01/south-africa-why-constructive-engagement-failed" },
-            { label: "Pauline Baker, The United States and South Africa: The Reagan Years (1989)", url: "https://archive.org/details/unitedstatessout0000bake" }
+            { label: "Pauline Baker, The United States and South Africa: The Reagan Years (1989)", url: "https://archive.org/details/unitedstatessout0000bake" },
+            { label: "William Blum, Rogue State (2005), ch. 17", url: "https://archive.org/details/roguestateguidet0000blum" }
         ]
     },
     {
@@ -489,11 +741,13 @@ const countriesData = [
         year: 1981,
         description: "The CIA organized, armed, trained and funded the Contras in a failed attempt to overthrow the Sandinista government. Many came from the National Guard of the fallen Somoza dictatorship. They murdered civilians, and a CIA manual advised them on how to \"neutralize\" judges and officials. The CIA also had Nicaragua's harbors mined. Funding continued secretly after Congress banned it.",
         id: "558",
-        support_type: "CIA Supported",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
         sources: [
             { label: "World Court judgment, 1986", url: "https://www.icj-cij.org/node/103143" },
             { label: "Human Rights Watch", url: "https://www.hrw.org/reports/1989/WR89/Nicaragu.htm" },
-            { label: "William LeoGrande, Our Own Backyard (1998)", url: "https://archive.org/details/ourownbackyardun0000will" }
+            { label: "William LeoGrande, Our Own Backyard (1998)", url: "https://archive.org/details/ourownbackyardun0000will" },
+            { label: "William Blum, Killing Hope (2004), ch. 49", url: "https://archive.org/details/killinghopeusmil0000blum" }
         ]
     },
     {
@@ -501,9 +755,35 @@ const countriesData = [
         year: 1982,
         description: "The U.S. provided millions of dollars in overt military aid and covert CIA support to bring Hissène Habré to power. The U.S. continued to support his brutal dictatorship as a key bulwark against neighboring Libya, despite his regime's systematic torture and mass killings.",
         id: "148", // Chad
-        support_type: "Overt American Support",
+        category: "Replaced Authoritarian Government",
+        us_role: "Both",
         sources: [
-            { label: "Human Rights Watch", url: "https://www.hrw.org/report/2016/06/28/enabling-dictator/united-states-and-chads-hissene-habre-1982-1990" }
+            { label: "Human Rights Watch", url: "https://www.hrw.org/report/2016/06/28/enabling-dictator/united-states-and-chads-hissene-habre-1982-1990" },
+            { label: "William Blum, Rogue State (2005), ch. 17", url: "https://archive.org/details/roguestateguidet0000blum" }
+        ]
+    },
+    {
+        name: "Panama",
+        year: 1983,
+        description: "General Manuel Noriega, who became Panama's military ruler in 1983, was paid by the CIA and the Pentagon for years, although U.S. officials knew he was involved in drug trafficking. In 1984 the CIA helped finance his candidate for president. The U.S. embassy found that the election had been stolen, but Washington kept quiet. In 1989 the U.S. turned on Noriega and invaded.",
+        id: "591",
+        category: "Supported Authoritarian Government",
+        us_role: "Covert",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 50", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "John Dinges, Our Man in Panama (1990)", url: "https://archive.org/details/ourmaninpanamaho00ding" }
+        ]
+    },
+    {
+        name: "Haiti",
+        year: 1991,
+        description: "The army overthrew the elected president, Jean-Bertrand Aristide, and killed many hundreds of his supporters. The CIA had been paying key military leaders and had created an intelligence unit that tortured Aristide's followers. The leader of FRAPH, the regime's worst death squad, was also on the CIA payroll. U.S. troops returned Aristide to office in 1994.",
+        id: "332",
+        category: "Overthrew Elected Government",
+        us_role: "Covert",
+        sources: [
+            { label: "William Blum, Killing Hope (2004), ch. 55", url: "https://archive.org/details/killinghopeusmil0000blum" },
+            { label: "Human Rights Watch", url: "https://www.hrw.org/legacy/reports/1996/Haiti.htm" }
         ]
     }
 ];
@@ -514,6 +794,7 @@ const countriesData = [
         const instructions = document.getElementById('instructions');
         const countryNameEl = document.getElementById('country-name');
         const countryYearEl = document.getElementById('country-year');
+        const countryRoleEl = document.getElementById('country-role');
         const countryDescriptionEl = document.getElementById('country-description');
         const countrySourcesEl = document.getElementById('country-sources');
 
@@ -571,9 +852,16 @@ const countriesData = [
             }
         });
 
+        const ROLE_TEXT = {
+            "Covert": "U.S. role: covert",
+            "Overt": "U.S. role: overt",
+            "Both": "U.S. role: covert and overt"
+        };
+
         const HIGHLIGHT_CLASS = {
-            "CIA Supported": "country-highlighted",
-            "Overt American Support": "country-highlighted-overt",
+            "Overthrew Elected Government": "country-highlighted",
+            "Replaced Authoritarian Government": "country-highlighted-replaced",
+            "Supported Authoritarian Government": "country-highlighted-supported",
             "Direct U.S. Rule": "country-highlighted-direct"
         };
 
@@ -608,12 +896,14 @@ const countriesData = [
             infoBox.classList.remove('hidden');
             countryNameEl.textContent = country.name;
             countryYearEl.textContent = `Year: ${country.year}`;
+            countryRoleEl.textContent = ROLE_TEXT[country.us_role] || "";
+            countryRoleEl.classList.toggle('hidden', !country.us_role);
             countryDescriptionEl.textContent = country.description;
             showSources(country.sources || []);
 
             // Highlight the country on the map. One color at a time: a country can
-            // come up again with another kind of support.
-            const highlight = HIGHLIGHT_CLASS[country.support_type];
+            // come up again in another category.
+            const highlight = HIGHLIGHT_CLASS[country.category];
             if (country.id) {
                 const countryElement = d3.select(`#country-${country.id}`);
                 for (const c of Object.values(HIGHLIGHT_CLASS)) countryElement.classed(c, c === highlight);
@@ -633,7 +923,8 @@ const countriesData = [
             // Reset all countries
             d3.selectAll(".country")
                 .classed('country-highlighted', false)
-                .classed('country-highlighted-overt', false)
+                .classed('country-highlighted-replaced', false)
+                .classed('country-highlighted-supported', false)
                 .classed('country-highlighted-direct', false)
                 .transition()
                 .duration(500)
