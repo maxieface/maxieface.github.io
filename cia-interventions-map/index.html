@@ -78,7 +78,7 @@
 
             <!-- Color key: the same colors as the .country-highlighted classes -->
             <ul class="space-y-2 text-sm text-gray-300">
-                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-sm" style="background-color: #991b1b; border: 1px solid #e2e8f0;"></span>CIA support</li>
+                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-sm" style="background-color: #991b1b; border: 1px solid #e2e8f0;"></span>Covert U.S. support</li>
                 <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-sm" style="background-color: #1e40af; border: 1px solid #e2e8f0;"></span>Overt American support</li>
                 <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 rounded-sm" style="background-color: #d97706; border: 1px solid #e2e8f0;"></span>Direct U.S. rule</li>
             </ul>
@@ -190,7 +190,7 @@ const countriesData = [
     {
         name: "Dominican Republic",
         year: 1930,
-        description: "Rafael Trujillo, trained by U.S. Marines during the American occupation, won the presidency in an election marked by intimidation. The U.S. minister reported more votes for him than there were voters. Washington had hoped he would not run, but recognized him and promised \"the most friendly relations\". He ruled until 1961.",
+        description: "Rafael Trujillo, trained by U.S. Marines during the American occupation, won the presidency in an election marked by intimidation. The U.S. minister reported more votes for him than there were voters. Washington recognized him and promised \"the most friendly relations\". He ruled until 1961.",
         id: "214",
         support_type: "Overt American Support",
         sources: [
@@ -251,16 +251,24 @@ const countriesData = [
     {
         name: "Syria",
         year: 1949,
-        description: "The CIA, in one of its first covert actions, supported a military coup led by Husni al-Za'im that overthrew the democratically-elected government of President Shukri al-Quwatli, leading to decades of instability.",
-        id: "760", // Syria
-        support_type: "CIA Supported"
+        description: "Undercover CIA officer Stephen Meade cultivated army chief Husni al-Za'im and suggested a coup to him. Za'im then overthrew the elected president, Shukri al-Quwatli.",
+        id: "760",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "1949 coup", url: "https://en.wikipedia.org/wiki/March_1949_Syrian_coup_d%27%C3%A9tat" },
+            { label: "CIA in Syria", url: "https://en.wikipedia.org/wiki/CIA_activities_in_Syria" }
+        ]
     },
     {
         name: "Iran",
         year: 1953,
-        description: "Operation Ajax. Together with British MI6, the CIA orchestrated the overthrow of the democratically elected Prime Minister Mohammad Mosaddegh, ending Iran's democracy and installing the monarchical rule of the Shah.",
-        id: "364", // Iran
-        support_type: "CIA Supported"
+        description: "The CIA and British intelligence overthrew the elected government of Mohammad Mosaddegh. The Shah then ruled as an authoritarian monarch until the revolution of 1979.",
+        id: "364",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "National Security Archive", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB435/" },
+            { label: "1953 coup", url: "https://en.wikipedia.org/wiki/1953_Iranian_coup_d%27%C3%A9tat" }
+        ]
     },
     {
         name: "Guatemala",
@@ -300,22 +308,26 @@ const countriesData = [
     {
         name: "Congo-Leopoldville",
         year: 1960,
-        description: "The CIA worked to replace Patrice Lumumba, the elected prime minister, and plotted to assassinate him. It paid army chief Joseph Mobutu, who seized power in September 1960. The CIA station chief urged Mobutu toward the \"arrest or other more permanent disposal of Lumumba\". Lumumba was killed by his Congolese enemies in January 1961.",
+        description: "The CIA plotted to assassinate the elected prime minister, Patrice Lumumba, and funded army chief Joseph Mobutu, who seized power. The CIA station chief urged the \"arrest or other more permanent disposal of Lumumba\". Mobutu's soldiers captured him, and he was sent to his enemies in Katanga and shot.",
         id: "180",
         support_type: "CIA Supported",
         sources: [
             { label: "State Department, document 1", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d1" },
             { label: "State Department, document 19", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d19" },
             { label: "State Department, document 25", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d25" },
-            { label: "State Department history", url: "https://history.state.gov/milestones/1961-1968/congo-decolonization" }
+            { label: "Assassination of Lumumba", url: "https://en.wikipedia.org/wiki/Assassination_of_Patrice_Lumumba" }
         ]
     },
     {
         name: "Iraq",
         year: 1963,
-        description: "The CIA aided and abetted the Ba'ath Party's bloody coup, which overthrew President Abd al-Karim Qasim. The CIA reportedly provided lists of communists and other leftists who were then systematically rounded up and executed by the new regime.",
-        id: "368", // Iraq
-        support_type: "CIA Supported"
+        description: "In 1962 President Kennedy ordered the CIA to prepare a coup against Abd al-Karim Qasim. U.S. officers cultivated the Ba'athist student group whose strike set off the 1963 coup. A Ba'ath leader reportedly said his party \"came to power on a CIA train\". The new regime hunted down and killed communists, reportedly using names supplied by the CIA.",
+        id: "368",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "CIA in Iraq", url: "https://en.wikipedia.org/wiki/CIA_activities_in_Iraq" },
+            { label: "1963 coup", url: "https://en.wikipedia.org/wiki/Ramadan_Revolution" }
+        ]
     },
     {
         name: "Brazil",
@@ -341,9 +353,15 @@ const countriesData = [
     {
         name: "Zaire",
         year: 1965,
-        description: "After the CIA helped him seize power, the U.S. provided decades of overt military and economic aid to dictator Mobutu Sese Seko. As a key anti-communist ally, Mobutu received billions in support despite his regime's extreme corruption and brutality.",
-        id: "180", // Democratic Republic of the Congo
-        support_type: "Overt American Support"
+        description: "The CIA had paid Joseph Mobutu since 1960. When he proposed a second coup, it gave him \"carte blanche to act as he saw fit\". He ruled for more than 30 years with hundreds of millions of dollars in U.S. aid, despite his corruption and brutality.",
+        id: "180",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "CIA in the Congo", url: "https://en.wikipedia.org/wiki/CIA_activities_in_the_Democratic_Republic_of_the_Congo" },
+            { label: "State Department, document 1", url: "https://history.state.gov/historicaldocuments/frus1964-68v23/d1" },
+            { label: "State Department history", url: "https://history.state.gov/milestones/1961-1968/congo-decolonization" },
+            { label: "U.S. relations", url: "https://en.wikipedia.org/wiki/Democratic_Republic_of_the_Congo%E2%80%93United_States_relations" }
+        ]
     },
     {
         name: "Indonesia",
@@ -360,9 +378,14 @@ const countriesData = [
     {
         name: "Bolivia",
         year: 1971,
-        description: "The CIA supported the 1971 military coup led by Colonel Hugo Banzer that overthrew the left-leaning government of General Juan José Torres. The Nixon administration provided support for Banzer's subsequent 7-year dictatorship.",
-        id: "068", // Bolivia
-        support_type: "CIA Supported"
+        description: "The White House approved $410,000 in secret funds for opponents of President Juan José Torres. The U.S. ambassador called it \"coup money\". Days after the CIA passed funds to the plotters, Colonel Hugo Banzer seized power. He ruled as a dictator until 1978.",
+        id: "068",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "State Department, document 76a", url: "https://history.state.gov/historicaldocuments/frus1969-76ve10/d76a" },
+            { label: "State Department, document 107", url: "https://history.state.gov/historicaldocuments/frus1969-76ve10/d107" },
+            { label: "Banzer", url: "https://en.wikipedia.org/wiki/Hugo_Banzer" }
+        ]
     },
     {
         name: "Philippines",
@@ -378,30 +401,52 @@ const countriesData = [
     {
         name: "South Korea",
         year: 1972,
-        description: "The U.S. overtly supported the anti-communist military dictatorship of Park Chung-hee, who declared martial law in 1972 (Yushin Constitution), and his successor Chun Doo-hwan, providing extensive military and economic aid.",
-        id: "410", // Republic of Korea
-        support_type: "Overt American Support"
+        description: "The U.S. kept up its alliance with Park Chung-hee and its military aid after he declared martial law and gave himself near-total power. In 1980 Washington approved General Chun Doo-hwan's use of troops to retake Gwangju, where many civilians were killed.",
+        id: "410",
+        support_type: "Overt American Support",
+        sources: [
+            { label: "State Department", url: "https://history.state.gov/historicaldocuments/frus1969-76v19p1/pressrelease" },
+            { label: "Yushin", url: "https://en.wikipedia.org/wiki/October_Yushin" },
+            { label: "Gwangju", url: "https://en.wikipedia.org/wiki/Gwangju_Uprising" }
+        ]
     },
     {
         name: "Chile",
         year: 1973,
-        description: "After failing to prevent his democratic election in 1970, the CIA engaged in a three-year campaign to destabilize Chile's economy. The U.S. actively supported the 1973 military coup by General Augusto Pinochet, which overthrew President Salvador Allende and began a 17-year dictatorship.",
-        id: "152", // Chile
-        support_type: "CIA Supported"
+        description: "The CIA spent $8 million between 1970 and 1973 to undermine the elected government of Salvador Allende. Its director, William Colby, described the policy as \"maximum covert pressure\". It had already tried to provoke a coup in 1970. When General Pinochet seized power, the CIA supported his dictatorship, which lasted 17 years.",
+        id: "152",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "U.S. intervention in Chile", url: "https://en.wikipedia.org/wiki/United_States_intervention_in_Chile" },
+            { label: "1973 coup, with Colby's memo", url: "https://en.wikipedia.org/wiki/1973_Chilean_coup_d%27%C3%A9tat" },
+            { label: "CIA report", url: "https://irp.fas.org/cia/product/chile/index.html" },
+            { label: "National Security Archive", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB437/" }
+        ]
     },
     {
         name: "Uruguay",
         year: 1973,
-        description: "The U.S. government, including the CIA, supported a 'full-scale counterinsurgency sweep' and trained the security forces that replaced democratic institutions. This support was crucial in the 1973 coup where the military dissolved Congress, ushering in a dictatorship.",
-        id: "858", // Uruguay
-        support_type: "CIA Supported"
+        description: "The U.S. trained and equipped Uruguay's police from 1964, and reports of torture grew as U.S.-trained officers rose. In 1973 President Bordaberry closed Congress and ruled with the military. U.S. security aid continued until 1977 while thousands were imprisoned and tortured.",
+        id: "858",
+        support_type: "Overt American Support",
+        sources: [
+            { label: "National Security Archive: before the coup", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB71/" },
+            { label: "After the coup", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB309/index.htm" },
+            { label: "U.S. police program", url: "https://en.wikipedia.org/wiki/Office_of_Public_Safety" }
+        ]
     },
     {
         name: "Argentina",
         year: 1976,
-        description: "The U.S. government, including the CIA, provided strong support for the military junta that seized power in 1976. The U.S. tacitly backed the junta's 'Dirty War' and its participation in Operation Condor, a campaign of assassination against political opponents.",
-        id: "032", // Argentina
-        support_type: "CIA Supported"
+        description: "More than a month before the coup, the U.S. embassy let the plotters know that Washington would recognize their government. Afterward Henry Kissinger told them: \"If there are things that have to be done, you should do them quickly.\" The junta killed or \"disappeared\" up to 30,000 people.",
+        id: "032",
+        support_type: "CIA Supported",
+        sources: [
+            { label: "National Security Archive: what the U.S. knew", url: "https://nsarchive.gwu.edu/briefing-book/southern-cone/2021-03-23/argentinas-military-coup-what-us-knew" },
+            { label: "Kissinger and the junta", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB104/index.htm" },
+            { label: "U.S. support", url: "https://nsarchive2.gwu.edu/NSAEBB/NSAEBB185/index.htm" },
+            { label: "1976 coup", url: "https://en.wikipedia.org/wiki/1976_Argentine_coup_d%27%C3%A9tat" }
+        ]
     },
     {
         name: "El Salvador",
@@ -438,7 +483,7 @@ const countriesData = [
     {
         name: "Nicaragua (attempt)",
         year: 1981,
-        description: "The CIA armed, trained and funded the Contras in a failed attempt to overthrow the Sandinista government. Many came from the National Guard of the fallen Somoza dictatorship. They murdered civilians, and a CIA manual advised them on how to \"neutralize\" judges and officials. The CIA also had Nicaragua's harbors mined. Funding continued secretly after Congress banned it.",
+        description: "The CIA organized, armed, trained and funded the Contras in a failed attempt to overthrow the Sandinista government. Many came from the National Guard of the fallen Somoza dictatorship. They murdered civilians, and a CIA manual advised them on how to \"neutralize\" judges and officials. The CIA also had Nicaragua's harbors mined. Funding continued secretly after Congress banned it.",
         id: "558",
         support_type: "CIA Supported",
         sources: [
