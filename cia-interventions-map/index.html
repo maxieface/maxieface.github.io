@@ -94,6 +94,14 @@
                 Press <strong>Reset</strong> or <kbd class="px-2 py-1.5 text-xs font-semibold text-gray-800 bg-gray-100 border border-gray-200 rounded-lg">R</kbd> to start again.
             </p>
 
+            <!-- Description of the project: shown until the first entry, and again after Reset -->
+            <div id="intro" class="space-y-3 p-5 bg-gray-900 rounded-lg shadow-inner">
+                <h2 class="text-2xl font-bold text-teal-300">About This Map</h2>
+                <p class="text-base text-gray-300">This map charts U.S. anti-democratic initiatives abroad from 1898 to 1992, in the order events happened. It shows territories the United States ruled directly, governments it helped overthrow, and authoritarian regimes it supported.</p>
+                <p class="text-base text-gray-300">That support took many forms: military force, weapons and training, money, CIA operations, and funding and intelligence for military coups.</p>
+                <p class="text-base text-gray-300">Each entry lists its sources, which include declassified government records, books and journalism. The map is not a complete list.</p>
+            </div>
+
             <!-- Info box for the current country -->
             <div id="info-box" class="hidden h-64 lg:h-auto overflow-y-auto space-y-3 p-5 bg-gray-900 rounded-lg shadow-inner">
                 <h2 id="country-name" class="text-2xl font-bold text-teal-300"></h2>
@@ -889,6 +897,7 @@ const countriesData = [
         let currentIndex = 0;
         const infoBox = document.getElementById('info-box');
         const instructions = document.getElementById('instructions');
+        const intro = document.getElementById('intro');
         const countryNameEl = document.getElementById('country-name');
         const countryYearEl = document.getElementById('country-year');
         const countryRoleEl = document.getElementById('country-role');
@@ -1021,6 +1030,7 @@ const countriesData = [
 
             // Update the info box
             instructions.classList.add('hidden');
+            intro.classList.add('hidden');
             infoBox.classList.remove('hidden');
             countryNameEl.textContent = country.name;
             countryYearEl.textContent = country.years ? `Years: ${country.years}` : `Year: ${country.year}`;
@@ -1065,6 +1075,7 @@ const countriesData = [
 
             // Reset UI
             infoBox.classList.add('hidden');
+            intro.classList.remove('hidden');
             instructions.classList.remove('hidden');
             instructions.textContent = "Press Next or the Spacebar to begin the sequence. Press Reset or 'R' to start again.";
         }
