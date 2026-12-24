@@ -56,7 +56,7 @@
         #world-map {
             width: 100%;
             height: auto;
-            max-height: calc(100vh - 12rem); /* leaves room for the title above it */
+            max-height: calc(100vh - 16rem); /* leaves room for the title and color key above it */
         }
     </style>
 </head>
@@ -89,23 +89,19 @@
             </div>
         </div>
 
-        <!-- Color key column (between the info panel and the map) -->
-        <div id="color-key" class="w-full lg:w-40 xl:w-48 shrink-0 px-6 py-4 lg:px-4 bg-gray-800 border-t lg:border-t-0 lg:border-l border-gray-700">
+        <!-- Map Container (Right Side) -->
+        <div id="map-container" class="w-full lg:w-2/3 xl:w-3/4 order-first lg:order-none flex-grow flex flex-col items-center p-4 lg:pt-8">
+            <header class="mb-4 text-center">
+                <h1 class="text-3xl font-bold text-white">20th-Century U.S. Interventions in Support of Authoritarian Regimes (1898&ndash;1992)</h1>
+                <p class="mt-3 text-lg italic text-gray-300">One in five people alive today lives in a country or territory on this map.</p>
+            </header>
             <!-- Color key: the same colors as the .country-highlighted classes -->
-            <ul class="space-y-3 text-sm text-gray-300">
+            <ul id="color-key" class="mb-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-300">
                 <li class="flex items-start gap-2"><span class="inline-block w-4 h-4 mt-1 shrink-0 rounded-sm" style="background-color: #991b1b; border: 1px solid #e2e8f0;"></span><span>Helped overthrow or block an elected or reformist government <span id="count-overthrew"></span></span></li>
                 <li class="flex items-start gap-2"><span class="inline-block w-4 h-4 mt-1 shrink-0 rounded-sm" style="background-color: #a855f7; border: 1px solid #e2e8f0;"></span><span>Helped replace one authoritarian government with another <span id="count-replaced"></span></span></li>
                 <li class="flex items-start gap-2"><span class="inline-block w-4 h-4 mt-1 shrink-0 rounded-sm" style="background-color: #1e40af; border: 1px solid #e2e8f0;"></span><span>Supported an authoritarian government <span id="count-supported"></span></span></li>
                 <li class="flex items-start gap-2"><span class="inline-block w-4 h-4 mt-1 shrink-0 rounded-sm" style="background-color: #d97706; border: 1px solid #e2e8f0;"></span><span>Ruled directly <span id="count-direct"></span></span></li>
             </ul>
-        </div>
-
-        <!-- Map Container (Right Side) -->
-        <div id="map-container" class="w-full lg:w-auto lg:flex-1 min-w-0 order-first lg:order-none flex flex-col items-center p-4 lg:pt-8">
-            <header class="mb-4 text-center">
-                <h1 class="text-3xl font-bold text-white">20th-Century U.S. Interventions in Support of Authoritarian Regimes (1898&ndash;1992)</h1>
-                <p class="mt-3 text-lg italic text-gray-300">One in five people alive today lives in a country or territory on this map.</p>
-            </header>
             <svg id="world-map"></svg>
         </div>
     </div>
