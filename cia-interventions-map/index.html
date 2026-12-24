@@ -799,17 +799,14 @@ const countriesData = [
         const countryDescriptionEl = document.getElementById('country-description');
         const countrySourcesEl = document.getElementById('country-sources');
 
-        // Counts in the color key. A country listed twice in one color counts once;
-        // an entry without a country id counts one place for each of its dots.
-        function countPlaces(category) {
-            const entries = countriesData.filter(d => d.category === category);
-            const ids = new Set(entries.filter(d => d.id).map(d => d.id));
-            return entries.filter(d => !d.id).reduce((n, d) => n + d.markers.length, ids.size);
-        }
-        document.getElementById('count-overthrew').textContent = `(${countPlaces("Overthrew Elected Government")} countries)`;
-        document.getElementById('count-replaced').textContent = `(${countPlaces("Replaced Authoritarian Government")} countries)`;
-        document.getElementById('count-supported').textContent = `(${countPlaces("Supported Authoritarian Government")} countries)`;
-        document.getElementById('count-direct').textContent = `(${countPlaces("Direct U.S. Rule")} territories)`;
+        // Counts in the color key. Every entry counts, so a country listed twice in one
+        // color counts twice. Direct rule counts places: one entry can cover several dots.
+        const entriesIn = category => countriesData.filter(d => d.category === category);
+        const territories = entriesIn("Direct U.S. Rule").reduce((n, d) => n + (d.markers ? d.markers.length : 1), 0);
+        document.getElementById('count-overthrew').textContent = `(${entriesIn("Overthrew Elected Government").length} instances)`;
+        document.getElementById('count-replaced').textContent = `(${entriesIn("Replaced Authoritarian Government").length} instances)`;
+        document.getElementById('count-supported').textContent = `(${entriesIn("Supported Authoritarian Government").length} instances)`;
+        document.getElementById('count-direct').textContent = `(${territories} territories)`;
 
         // --- 3. D3 MAP SETUP ---
         const svg = d3.select("svg#world-map");
