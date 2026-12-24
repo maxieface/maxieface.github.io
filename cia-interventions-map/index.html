@@ -84,10 +84,10 @@
 
             <!-- Color key: the same colors as the .country-highlighted classes -->
             <ul class="space-y-2 text-sm text-gray-300">
-                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #991b1b; border: 1px solid #e2e8f0;"></span>Helped overthrow or block an elected or reformist government</li>
-                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #a855f7; border: 1px solid #e2e8f0;"></span>Helped replace one authoritarian government with another</li>
-                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #1e40af; border: 1px solid #e2e8f0;"></span>Supported an authoritarian government</li>
-                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #d97706; border: 1px solid #e2e8f0;"></span>Ruled directly</li>
+                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #991b1b; border: 1px solid #e2e8f0;"></span><span>Helped overthrow or block an elected or reformist government <span id="count-overthrew"></span></span></li>
+                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #a855f7; border: 1px solid #e2e8f0;"></span><span>Helped replace one authoritarian government with another <span id="count-replaced"></span></span></li>
+                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #1e40af; border: 1px solid #e2e8f0;"></span><span>Supported an authoritarian government <span id="count-supported"></span></span></li>
+                <li class="flex items-center gap-2"><span class="inline-block w-4 h-4 shrink-0 rounded-sm" style="background-color: #d97706; border: 1px solid #e2e8f0;"></span><span>Ruled directly <span id="count-direct"></span></span></li>
             </ul>
         </div>
 
@@ -798,6 +798,18 @@ const countriesData = [
         const countryRoleEl = document.getElementById('country-role');
         const countryDescriptionEl = document.getElementById('country-description');
         const countrySourcesEl = document.getElementById('country-sources');
+
+        // Counts in the color key. A country listed twice in one color counts once;
+        // an entry without a country id counts one place for each of its dots.
+        function countPlaces(category) {
+            const entries = countriesData.filter(d => d.category === category);
+            const ids = new Set(entries.filter(d => d.id).map(d => d.id));
+            return entries.filter(d => !d.id).reduce((n, d) => n + d.markers.length, ids.size);
+        }
+        document.getElementById('count-overthrew').textContent = `(${countPlaces("Overthrew Elected Government")} countries)`;
+        document.getElementById('count-replaced').textContent = `(${countPlaces("Replaced Authoritarian Government")} countries)`;
+        document.getElementById('count-supported').textContent = `(${countPlaces("Supported Authoritarian Government")} countries)`;
+        document.getElementById('count-direct').textContent = `(${countPlaces("Direct U.S. Rule")} territories)`;
 
         // --- 3. D3 MAP SETUP ---
         const svg = d3.select("svg#world-map");
